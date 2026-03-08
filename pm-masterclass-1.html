@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Masterclass — 2-Day Intensive</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #f0c040;
+    --accent2: #4af0a0;
+    --accent3: #f04070;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --day1: #f0c040;
+    --day2: #4af0a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* LAYOUT */
+  .app { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Progress bars */
+  .progress-section {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-label span:last-child { color: var(--accent); font-family: 'DM Mono', monospace; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .fill-day1 { background: var(--day1); }
+  .fill-day2 { background: var(--day2); }
+
+  /* Day tabs */
+  .day-tabs {
+    display: flex;
+    padding: 12px 20px 0;
+    gap: 8px;
+  }
+
+  .day-tab {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .day-tab.active-day1 { border-color: var(--day1); color: var(--day1); background: rgba(240,192,64,0.08); }
+  .day-tab.active-day2 { border-color: var(--day2); color: var(--day2); background: rgba(74,240,160,0.08); }
+
+  /* Module list */
+  .module-list { padding: 8px 12px; flex: 1; }
+
+  .module-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+  }
+
+  .module-item:hover { background: var(--surface2); }
+  .module-item.active { background: var(--surface2); border-color: var(--border); }
+  .module-item.active-day1.active { border-color: rgba(240,192,64,0.3); }
+  .module-item.active-day2.active { border-color: rgba(74,240,160,0.3); }
+
+  .module-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 28px;
+  }
+
+  .module-title {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .module-check {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .module-check.done-day1 { background: var(--day1); border-color: var(--day1); color: #000; }
+  .module-check.done-day2 { background: var(--day2); border-color: var(--day2); color: #000; }
+
+  .day-header-label {
+    padding: 12px 12px 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 280px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .breadcrumb-day { color: var(--muted); }
+  .breadcrumb-sep { color: var(--border); }
+  .breadcrumb-module { color: var(--text); font-weight: 500; }
+
+  .topbar-actions { display: flex; gap: 10px; }
+
+  .btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover { background: var(--surface2); }
+  .btn-accent { border-color: var(--accent); color: var(--accent); }
+  .btn-accent:hover { background: rgba(240,192,64,0.1); }
+  .btn-green { border-color: var(--accent2); color: var(--accent2); }
+  .btn-green:hover { background: rgba(74,240,160,0.1); }
+
+  /* MODULE CONTENT */
+  .content {
+    padding: 48px 60px;
+    max-width: 900px;
+  }
+
+  .module-hero {
+    margin-bottom: 40px;
+  }
+
+  .module-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .tag-day1 { background: rgba(240,192,64,0.1); color: var(--day1); border: 1px solid rgba(240,192,64,0.2); }
+  .tag-day2 { background: rgba(74,240,160,0.1); color: var(--day2); border: 1px solid rgba(74,240,160,0.2); }
+
+  .module-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .module-intro {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .module-intro.day2 { border-color: var(--day2); }
+
+  /* CONTENT BLOCKS */
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin: 40px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: '';
+    display: block;
+    width: 4px; height: 24px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .day2-content h2::before { background: var(--day2); }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 28px 0 10px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #c0c0d8;
+    margin-bottom: 16px;
+  }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #a8a8c8;
+    margin: 20px 0;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .code-block .highlight { color: var(--accent); }
+  .code-block .highlight2 { color: var(--accent2); }
+  .code-block .highlight3 { color: var(--accent3); }
+  .code-label {
+    position: absolute;
+    top: 8px; right: 12px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    border-left: 4px solid;
+  }
+
+  .callout-yellow { background: rgba(240,192,64,0.06); border-color: var(--accent); color: #d8c880; }
+  .callout-green { background: rgba(74,240,160,0.06); border-color: var(--accent2); color: #80d8b0; }
+  .callout-red { background: rgba(240,64,112,0.06); border-color: var(--accent3); color: #d88098; }
+  .callout-title { font-weight: 600; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid rgba(42,42,58,0.5); color: #c0c0d8; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* QUIZ */
+  .quiz-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 32px 0;
+  }
+
+  .quiz-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-title.day2 { color: var(--day2); }
+
+  .quiz-q {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quiz-q:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .quiz-question {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .quiz-option {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all 0.2s;
+    background: transparent;
+    text-align: left;
+  }
+
+  .quiz-option:hover { border-color: var(--accent); color: var(--text); }
+  .quiz-option.correct { border-color: var(--accent2); color: var(--accent2); background: rgba(74,240,160,0.05); }
+  .quiz-option.wrong { border-color: var(--accent3); color: var(--accent3); background: rgba(240,64,112,0.05); }
+
+  /* EXERCISE */
+  .exercise-block {
+    background: linear-gradient(135deg, rgba(240,192,64,0.05), rgba(74,240,160,0.05));
+    border: 1px solid rgba(240,192,64,0.2);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 32px 0;
+  }
+
+  .exercise-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exercise-block textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 100px;
+    margin-top: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .exercise-block textarea:focus { outline: none; border-color: var(--accent); }
+
+  /* PROGRESS TRACKER */
+  .tracker {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 40px 0;
+  }
+
+  .tracker-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    color: var(--accent);
+  }
+
+  .tracker-title.day2 { color: var(--day2); }
+
+  .tracker-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+  .tracker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 8px 0;
+  }
+
+  .tracker-checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .tracker-item:hover .tracker-checkbox { border-color: var(--accent); }
+  .tracker-checkbox.checked-day1 { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  .tracker-checkbox.checked-day2 { background: var(--day2); border-color: var(--day2); color: #000; font-weight: 700; }
+
+  .tracker-text { font-size: 14px; color: var(--muted); }
+  .tracker-text.done { color: var(--text); text-decoration: line-through opacity(0.5); }
+
+  .tracker-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* CASE STUDY */
+  .case-study {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-study::before {
+    content: 'CASE STUDY';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .case-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--accent3);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* RESPONSIVE */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .content { padding: 28px 24px; }
+    .module-h1 { font-size: 36px; }
+    .topbar { padding: 14px 20px; }
+    .mobile-menu-btn { display: flex; }
+  }
+
+  /* INLINE BADGE */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge-yellow { background: rgba(240,192,64,0.15); color: var(--accent); }
+  .badge-green { background: rgba(74,240,160,0.15); color: var(--accent2); }
+  .badge-red { background: rgba(240,64,112,0.15); color: var(--accent3); }
+
+  /* STORY BLOCK */
+  .story-block {
+    border-left: 3px solid var(--accent3);
+    padding: 16px 20px;
+    margin: 24px 0;
+    background: rgba(240,64,112,0.04);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #c0c0d8;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* HIDDEN CONTENT */
+  .module-page { display: none; }
+  .module-page.active { display: block; }
+
+  /* OVERLAY */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 90;
+  }
+
+  .overlay.active { display: block; }
+
+  /* List styles */
+  ul, ol {
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+  li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c0c0d8;
+    margin-bottom: 6px;
+  }
+
+  strong { color: var(--text); }
+  em { color: var(--accent); font-style: normal; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">PM MASTERCLASS</div>
+      <div class="logo-sub">2-Day Intensive Program</div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-label"><span>Day 1</span><span id="d1pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill fill-day1" id="d1bar" style="width:0%"></div></div>
+      <div class="progress-label"><span>Day 2</span><span id="d2pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill fill-day2" id="d2bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="day-tabs">
+      <button class="day-tab active-day1" id="tab-d1" onclick="filterDay(1)">Day 1</button>
+      <button class="day-tab" id="tab-d2" onclick="filterDay(2)">Day 2</button>
+    </div>
+
+    <div class="module-list" id="module-list"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu-btn" onclick="openSidebar()">☰</button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-day" id="bc-day">Day 1</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-module" id="bc-module">Module 1</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" onclick="prevModule()">← Prev</button>
+        <button class="btn btn-accent" onclick="markDone()">✓ Mark Done</button>
+        <button class="btn" onclick="nextModule()">Next →</button>
+      </div>
+    </div>
+
+    <div class="content" id="content-area"></div>
+  </main>
+</div>
+
+<script>
+// =============================================
+// DATA
+// =============================================
+const modules = [
+  // ===== DAY 1 =====
+  {
+    id: 'd1m1', day: 1, num: 1,
+    title: 'What PM Really Is',
+    tag: 'Day 1 · Foundation',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 1</div>
+        <div class="module-h1">What Project Management<br>Really Is</div>
+        <p class="module-intro">Most people think PM is about schedules and meetings. That's like saying surgery is about holding a scalpel. PM is about delivering a specific outcome, within constraints, through people.</p>
+      </div>
+
+      <div class="story-block">
+        <strong>The Brooklyn Bridge Story:</strong> Emily Roebling spent 11 years coordinating workers, managing politicians, handling budgets, and communicating progress — all while her paralyzed husband directed from his window. She didn't lay a single cable. But without her, there is no bridge. <strong>That's what a PM does.</strong>
+      </div>
+
+      <h2>What Exactly IS a Project?</h2>
+      <p>A project has four defining characteristics. Missing even one means it's probably not a project — it's operations.</p>
+
+      <div class="code-block">
+<span class="highlight">A PROJECT IS:</span>
+
+  1. TEMPORARY     → Has a start and end date
+  2. UNIQUE        → Not routine, repetitive work  
+  3. GOAL-DRIVEN   → Produces a specific outcome
+  4. CONSTRAINED   → Limited time, money, people
+
+<span class="highlight2">NOT a project:</span> Processing customer orders daily (that's operations)
+<span class="highlight2">IS a project:</span>  Building the system that processes customer orders
+      </div>
+
+      <h2>The Iron Triangle</h2>
+      <p>Every project lives inside three constraints. Change one, and the others are affected. <strong>Always.</strong></p>
+
+      <div class="code-block">
+<span class="highlight">         SCOPE</span>
+            /\\
+           /  \\
+          /    \\
+         /      \\
+        /________\\
+    TIME          COST
+
+    <span class="highlight3">"Good, Fast, Cheap — pick two."</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>Scenario</th><th>What Happens</th></tr>
+          <tr><td>TechMart wants MORE features (scope↑)</td><td>Need more time OR more money</td></tr>
+          <tr><td>They want it FASTER (time↓)</td><td>More developers (cost↑) or fewer features (scope↓)</td></tr>
+          <tr><td>They want it CHEAPER (cost↓)</td><td>Something takes longer OR gets cut</td></tr>
+        </table>
+      </div>
+
+      <div class="callout callout-yellow">
+        <div class="callout-title">⚡ PM Superpower</div>
+        This triangle saves you from 90% of stakeholder conflicts. When someone says "can we add this feature without changing the deadline?" — you now know the answer is almost certainly no, and you can explain exactly why.
+      </div>
+
+      <h2>BuildTrack Project Charter</h2>
+      <div class="code-block">
+<span class="highlight">PROJECT CHARTER — BUILDTRACK</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Project Name:    BuildTrack Inventory Management System
+Client:          TechMart Retail Inc.
+Problem:         Stock tracked in Excel → $2M/year lost
+Goal:            Build a web-based inventory system
+Success Metric:  Reduce stock errors by 80% in 6 months
+Timeline:        16 weeks
+Budget:          $180,000
+Team:            1 PM, 2 developers, 1 designer,
+                 1 QA engineer, 1 business analyst
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      </div>
+
+      <h2>Why Projects Fail — Real Data</h2>
+      <p>The Standish Group's CHAOS Report studied 50,000+ projects:</p>
+      <ul>
+        <li><span class="badge badge-red">31%</span> of projects are cancelled before completion</li>
+        <li><span class="badge badge-yellow">53%</span> are significantly over budget or schedule</li>
+        <li><span class="badge badge-green">16%</span> finish on time and on budget</li>
+      </ul>
+
+      <p><strong>Top 3 failure reasons:</strong> (1) Unclear requirements, (2) Lack of stakeholder involvement, (3) Scope creep. All three are PM failures — not technical failures.</p>
+
+      <div class="case-study">
+        <div class="case-title">Healthcare.gov Disaster (2013)</div>
+        <p>The US government spent $600M building Healthcare.gov. On launch day it crashed within 2 hours. Only 6 people enrolled on Day 1. 55 contractors with no single accountable PM, no integrated testing, scope kept expanding. A small Silicon Valley team fixed it in 6 weeks with Agile methodology. <strong>Technical skill was never the problem — project management was.</strong></p>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-title">🏋️ Mini Exercise 1.1</div>
+        <p style="font-size:14px;margin-bottom:0">TechMart's CEO just said "I need this done in 10 weeks, not 16." Using the Iron Triangle, what are your two options as PM?</p>
+        <textarea placeholder="Write your answer here..."></textarea>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 1 Quiz</div>
+        <div id="quiz-d1m1"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m1">
+        <div class="tracker-title">Module 1 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m1',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m1',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m1',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m1',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m2', day: 1, num: 2,
+    title: 'PM Responsibilities',
+    tag: 'Day 1 · Roles',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 2</div>
+        <div class="module-h1">Project Manager<br>Responsibilities</div>
+        <p class="module-intro">You are responsible for everything but directly control very little. The PM is the conductor of an orchestra — you don't play an instrument, but if the performance fails, it's on you.</p>
+      </div>
+
+      <h2>The 10 Core Responsibilities</h2>
+
+      <h3>1. 🎯 Define the Goal</h3>
+      <p>"We need an inventory system" is not a goal. "Reduce stockout incidents by 80% within 6 months of launch" is a goal. Facilitate the conversation that forces this precision.</p>
+
+      <h3>2. 📝 Create & Maintain the Project Plan</h3>
+      <div class="code-block">
+<span class="highlight">PROJECT PLAN COMPONENTS</span>
+├── Scope Statement        (what we're building)
+├── Work Breakdown Structure (how we'll build it)
+├── Schedule               (when each piece gets done)
+├── Budget                 (what it costs)
+├── Risk Register          (what could go wrong)
+├── Communication Plan     (who gets told what)
+└── Resource Plan          (who does what)
+      </div>
+
+      <h3>3. 👥 Build and Lead the Team</h3>
+      <p>The <strong>PM as Shield</strong>: When TechMart's CEO wants daily progress calls, you intercept that and replace it with a weekly status email. You protect your developers' deep-work time.</p>
+
+      <h3>4. 🗣️ Communicate with Stakeholders</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Stakeholder</th><th>What They Need</th><th>Frequency</th><th>Format</th></tr>
+        <tr><td>TechMart CEO</td><td>Status/ROI</td><td>Weekly</td><td>Email</td></tr>
+        <tr><td>IT Director</td><td>Tech decisions</td><td>Daily</td><td>Standup</td></tr>
+        <tr><td>Warehouse Staff</td><td>Training info</td><td>Monthly</td><td>Workshop</td></tr>
+        <tr><td>Dev Team</td><td>Tasks/blockers</td><td>Daily</td><td>Standup</td></tr>
+      </table></div>
+
+      <h3>5–10. Risk, Scope, Monitor, Quality, Budget, Close</h3>
+      <p>Each of these gets its own module — but the mindset starts now. Every responsibility links back to the Iron Triangle: are we on scope, on time, on budget?</p>
+
+      <h2>What a PM Day Actually Looks Like</h2>
+      <div class="code-block">
+<span class="highlight">A TYPICAL PM DAY ON BUILDTRACK</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9:00am  → Daily standup with dev team (15 min)
+9:15am  → Review Jira board, update task statuses
+9:30am  → <span class="highlight2">Unblock</span> developer stuck on API integration
+10:00am → Meeting with TechMart IT: clarify requirement
+11:00am → Review designer mockups, give feedback
+11:30am → Update project schedule (dev is 2 days behind)
+1:00pm  → Draft weekly status report for CEO
+2:00pm  → Risk review: new dependency identified
+3:00pm  → Review QA test results, discuss bug priorities
+4:30pm  → Plan tomorrow's priorities
+
+<span class="highlight3">Zero minutes of coding. Zero minutes of design.</span>
+That's intentional.
+      </div>
+
+      <h2>Hard vs. Soft Skills</h2>
+      <div class="callout callout-yellow">
+        <div class="callout-title">📊 Research Finding</div>
+        85% of project failures are due to SOFT SKILL failures, not hard skill gaps. Communication, leadership, and conflict resolution matter more than knowing Gantt charts.
+      </div>
+
+      <div class="case-study">
+        <div class="case-title">NASA Mars Orbiter — $327M Communication Failure</div>
+        <p>In 1999, NASA lost the Mars Climate Orbiter because one team used metric units and another used imperial. Nobody was checking that two teams were speaking the same language. The PM's job is to be connective tissue between teams. <strong>Applied to BuildTrack: your backend and frontend teams must agree on API contracts before they build independently.</strong></p>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-title">🏋️ Role Clarity Challenge</div>
+        <p style="font-size:14px">Match each situation to a PM responsibility:</p>
+        <div class="table-wrap"><table>
+          <tr><th>Situation</th><th>Responsibility</th></tr>
+          <tr><td>The lead developer just quit</td><td><em>Team Management</em></td></tr>
+          <tr><td>TechMart CEO wants a new feature</td><td><em>Scope Management</em></td></tr>
+          <tr><td>A key API is now deprecated</td><td><em>Risk Management</em></td></tr>
+          <tr><td>Dev team in 3hrs of meetings/day</td><td><em>PM as Shield</em></td></tr>
+          <tr><td>Week 8: 20% over budget</td><td><em>Budget Control</em></td></tr>
+        </table></div>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 2 Quiz</div>
+        <div id="quiz-d1m2"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m2">
+        <div class="tracker-title">Module 2 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m2',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m2',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m2',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m2',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m3', day: 1, num: 3,
+    title: 'Project Lifecycle',
+    tag: 'Day 1 · Lifecycle',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 3</div>
+        <div class="module-h1">The Project<br>Lifecycle</div>
+        <p class="module-intro">Projects aren't a single moment — they're a journey with distinct phases. Understanding the lifecycle means you always know where you are, what you should be doing, and what comes next.</p>
+      </div>
+
+      <h2>The 5-Phase Lifecycle</h2>
+      <div class="code-block">
+<span class="highlight">PHASE 1</span>       <span class="highlight">PHASE 2</span>       <span class="highlight">PHASE 3</span>       <span class="highlight">PHASE 4</span>       <span class="highlight">PHASE 5</span>
+Initiating  → Planning   → Executing  → Monitoring  → Closing
+
+"Should we     "How will      "Let's        "Are we on      "We're
+ do this?"      we do it?"     build it."    track?"          done."
+      </div>
+
+      <h2>Phase 1: Initiating</h2>
+      <p>The project is officially authorized. A <strong>Project Charter</strong> is created — the birth certificate of your project. It answers: What problem? What goal? Who's responsible? What's the budget?</p>
+      <div class="callout callout-yellow"><div class="callout-title">Key Output</div>Signed Project Charter = project is officially GO.</div>
+
+      <h2>Phase 2: Planning</h2>
+      <p>The most skipped and most critical phase. Requirements gathered in detail, WBS created, schedule built, risks identified, communication plan set.</p>
+      <div class="callout callout-green"><div class="callout-title">💡 The Planning Paradox</div>Planning feels like "not doing real work." But a well-planned project is 50% done before the first line of code is written. Every hour in planning saves 10 hours in rework.</div>
+
+      <h2>Phase 3: Executing</h2>
+      <p>The actual building happens. For BuildTrack: developers write code, designers create interfaces, QA tests features. The PM's role: coordination, unblocking, and communication. You sit at the center of every information flow.</p>
+
+      <h2>Phase 4: Monitoring & Controlling</h2>
+      <p>This runs <strong>in parallel with Executing</strong> — not after it. Track task completion, budget spend, quality, risks, and scope changes. Adjust the plan when reality diverges.</p>
+
+      <div class="code-block">
+<span class="highlight">KEY METRIC: Schedule Variance</span>
+
+Schedule Variance = Earned Value - Planned Value
+
+If <span class="highlight3">negative</span> → behind schedule
+If <span class="highlight2">positive</span> → ahead of schedule
+      </div>
+
+      <h2>Phase 5: Closing</h2>
+      <p>The most skipped phase. Final delivery, client sign-off, lessons learned, team recognition, project archives.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK CLOSING CHECKLIST</span>
+[ ] TechMart IT accepts system in production
+[ ] All documentation handed over
+[ ] Warehouse staff training complete
+[ ] 30-day post-launch support period defined
+[ ] Final budget reconciliation completed
+[ ] <span class="highlight2">Lessons learned session conducted</span>
+[ ] Team recognition event held
+      </div>
+
+      <div class="case-study">
+        <div class="case-title">Denver Airport Baggage System — $2B Over Budget</div>
+        <p>Denver International opened 16 months late. The automated baggage system was bolted on AFTER the airport was largely designed. Initiating failure → Planning failure → Execution failure → Monitoring failure. A problem born in Phase 1 becomes a catastrophe in Phase 3. <strong>Phase 1 and 2 failures compound through every subsequent phase.</strong></p>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-title">🏋️ Phase Identification</div>
+        <div class="table-wrap"><table>
+          <tr><th>Activity</th><th>Phase</th></tr>
+          <tr><td>Signing the contract with TechMart</td><td><em>Initiating</em></td></tr>
+          <tr><td>Developers building barcode feature</td><td><em>Executing</em></td></tr>
+          <tr><td>PM adjusts timeline — team 3 days behind</td><td><em>Monitoring & Controlling</em></td></tr>
+          <tr><td>Creating the Work Breakdown Structure</td><td><em>Planning</em></td></tr>
+          <tr><td>Conducting lessons learned workshop</td><td><em>Closing</em></td></tr>
+        </table></div>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 3 Quiz</div>
+        <div id="quiz-d1m3"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m3">
+        <div class="tracker-title">Module 3 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m3',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m3',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m3',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m3',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m4', day: 1, num: 4,
+    title: 'Functional vs NFRs',
+    tag: 'Day 1 · Requirements',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 4</div>
+        <div class="module-h1">Functional vs<br>Non-Functional<br>Requirements</div>
+        <p class="module-intro">A client says "build me a kitchen." You build one. It works — but takes 45 seconds to turn on a burner. They're furious. You built what they asked for. This is the requirements problem in software.</p>
+      </div>
+
+      <h2>Functional Requirements: WHAT It Does</h2>
+      <p>Functional requirements describe behaviors and features. Format: <em>"The system shall [action] [object] [condition]"</em></p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK FUNCTIONAL REQUIREMENTS</span>
+
+FR-001: Add, edit, and delete inventory items
+FR-002: Display real-time stock levels for each product
+FR-003: Send email alerts when stock falls below threshold
+FR-004: Generate monthly inventory reports in PDF format
+FR-005: Support barcode scanning to update stock levels
+FR-006: Role-based access (Admin, Warehouse Staff, Manager)
+FR-007: Track inventory changes with timestamps + user
+      </div>
+
+      <h2>Non-Functional Requirements: HOW WELL It Does It</h2>
+      <p>The <strong>"ilities"</strong> — how the system behaves beyond functionality.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK NON-FUNCTIONAL REQUIREMENTS</span>
+
+NFR-001 <span class="highlight2">(Performance):</span>  Pages load in under 2 seconds (95% of requests)
+NFR-002 <span class="highlight2">(Availability):</span> System available 99.5% of the time
+NFR-003 <span class="highlight2">(Security):</span>     Passwords hashed; all data via HTTPS/TLS
+NFR-004 <span class="highlight2">(Scalability):</span>  Supports 500 concurrent users without degradation
+NFR-005 <span class="highlight2">(Usability):</span>    Staff complete core tasks after 2 hrs training
+NFR-006 <span class="highlight2">(Compatibility):</span> Works on Chrome, Firefox, Edge + tablets
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-title">⚠️ The NFR Trap</div>
+        Teams build a system that does everything functionally right. On launch day, 200 users log in simultaneously and it crawls. "We built what you asked for." The PM who didn't capture NFRs is responsible.
+      </div>
+
+      <h2>MoSCoW Prioritization</h2>
+      <div class="code-block">
+<span class="highlight">M</span> → Must Have   (project fails without it)
+<span class="highlight2">S</span> → Should Have (important but not critical for launch)
+<span class="highlight">C</span> → Could Have  (nice to have if time permits)
+<span class="highlight3">W</span> → Won't Have  (out of scope for now)
+
+<span class="highlight">BUILDTRACK:</span>
+MUST:    Login/roles, inventory tracking, stock alerts
+SHOULD:  Barcode scanning, audit trail
+COULD:   PDF reports, dashboard analytics
+WON'T:   Mobile app (Phase 2), supplier portal
+      </div>
+
+      <h2>Requirements Traceability Matrix</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Req ID</th><th>Description</th><th>Priority</th><th>Dev Task</th><th>Test Case</th></tr>
+        <tr><td>FR-001</td><td>Add/edit/delete items</td><td>Must Have</td><td>TASK-012</td><td>TC-001</td></tr>
+        <tr><td>FR-003</td><td>Low stock alerts</td><td>Must Have</td><td>TASK-018</td><td>TC-007</td></tr>
+        <tr><td>FR-004</td><td>PDF reports</td><td>Could Have</td><td>TASK-031</td><td>TC-015</td></tr>
+        <tr><td>NFR-001</td><td>2-sec load time</td><td>Must Have</td><td>TASK-009</td><td>TC-022</td></tr>
+      </table></div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 4 Quiz</div>
+        <div id="quiz-d1m4"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m4">
+        <div class="tracker-title">Module 4 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m4',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m4',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m4',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m4',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m5', day: 1, num: 5,
+    title: 'Stakeholder Management',
+    tag: 'Day 1 · People',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 5</div>
+        <div class="module-h1">Stakeholder<br>Management</div>
+        <p class="module-intro">You can build exactly what was asked for, on time and on budget, and still fail — because the wrong people weren't involved. Projects are about people first.</p>
+      </div>
+
+      <h2>The Power / Interest Grid</h2>
+      <div class="code-block">
+<span class="highlight">         HIGH POWER</span>
+              │
+   KEEP       │    <span class="highlight2">MANAGE</span>
+  SATISFIED   │   <span class="highlight2">CLOSELY</span>
+              │
+──────────────┼────────────── HIGH INTEREST
+              │
+   MONITOR    │    KEEP
+  (Min effort)│  INFORMED
+              │
+         <span class="highlight3">LOW POWER</span>
+
+<span class="highlight">BuildTrack:</span>
+MANAGE CLOSELY:  Sarah Chen (CTO), Marcus Webb (IT Director)
+KEEP INFORMED:   Inventory Managers, Finance Team
+KEEP SATISFIED:  Legal/Compliance
+MONITOR:         Store Managers, Suppliers
+      </div>
+
+      <h2>The 5 Stakeholder Archetypes</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Archetype</th><th>Behavior</th><th>Strategy</th></tr>
+        <tr><td>🏆 The Champion</td><td>Loves the project, advocates for it</td><td>Keep updated so they can defend it internally</td></tr>
+        <tr><td>🤨 The Skeptic</td><td>Doubts success, questions value</td><td>Involve early — skeptics become best allies</td></tr>
+        <tr><td>👻 The Ghost</td><td>Never available, appears at end to complain</td><td>Get decisions in writing; "silence = approval" rules</td></tr>
+        <tr><td>📈 The Scope Creep</td><td>Always wanting more features</td><td>Love enthusiasm, control with MoSCoW + CRs</td></tr>
+        <tr><td>🐍 The Political Animal</td><td>Hidden agenda, protecting something</td><td>Understand their real concern</td></tr>
+      </table></div>
+
+      <h2>The RACI Matrix</h2>
+      <div class="code-block">
+<span class="highlight">R</span> = Responsible  (Does the work)
+<span class="highlight2">A</span> = Accountable  (Owns outcome — ONE person ONLY)
+C = Consulted    (Asked for input before decision)
+I = Informed     (Told after decision is made)
+
+<span class="highlight">BUILDTRACK RACI:</span>
+┌─────────────────────┬────────┬────────┬─────────┬──────────┐
+│ Decision            │ PM     │ CTO    │ IT Dir. │ Dev Lead │
+├─────────────────────┼────────┼────────┼─────────┼──────────┤
+│ Approve requirements│ <span class="highlight2">A</span>      │ C      │ C       │ C        │
+│ Technology stack    │ C      │ I      │ <span class="highlight2">A</span>       │ R        │
+│ UI/UX design        │ <span class="highlight2">A</span>      │ I      │ C       │ C        │
+│ Change requests     │ <span class="highlight2">A</span>      │ <span class="highlight2">A</span>      │ C       │ C        │
+└─────────────────────┴────────┴────────┴─────────┴──────────┘
+
+<span class="highlight3">Golden Rule: Every row = exactly ONE "A"</span>
+Two accountable people = nobody accountable.
+      </div>
+
+      <div class="case-study">
+        <div class="case-title">Hershey's SAP Rollout — $100M in Undeliverable Orders</div>
+        <p>In 1999, Hershey's implemented SAP in a rushed timeline, going live right before Halloween. Warehouse workers weren't consulted or trained. The system was designed in executive meetings, not with the people who would use it daily. Result: $100M in undeliverable orders. <strong>Your warehouse staff must be involved in demos, prototype testing, and training.</strong></p>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 5 Quiz</div>
+        <div id="quiz-d1m5"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m5">
+        <div class="tracker-title">Module 5 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m5',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m5',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m5',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m5',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m6', day: 1, num: 6,
+    title: 'Project Scope',
+    tag: 'Day 1 · Scope',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 6</div>
+        <div class="module-h1">Project Scope</div>
+        <p class="module-intro">Scope is the exact definition of what you will build and what you will NOT build. The second part is just as important as the first.</p>
+      </div>
+
+      <h2>The Scope Statement</h2>
+      <div class="code-block">
+<span class="highlight">BUILDTRACK SCOPE STATEMENT</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<span class="highlight2">IN SCOPE:</span>
+• Web-based inventory management system
+• Product catalog (add, edit, delete, search)
+• Real-time stock level tracking
+• Low stock alert system (email notifications)
+• Role-based user access
+• Inventory transaction history & audit trail
+• Monthly PDF inventory reports
+• Barcode scanning integration
+• User training (2 sessions for warehouse staff)
+
+<span class="highlight3">OUT OF SCOPE:</span>
+• Mobile application (iOS/Android)
+• ERP/accounting system integration
+• Supplier portal or procurement workflow
+• Multi-warehouse support
+• 24/7 helpdesk support after launch
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      </div>
+
+      <h2>Scope Creep: The Silent Killer</h2>
+      <div class="code-block">
+Week 2:  "Can we add color-coded stock levels?" <span class="highlight2">(1 hour)</span>
+Week 4:  "Can we add a dashboard with graphs?"  <span class="highlight">(3 days)</span>
+Week 6:  "Can we track equipment too?"          <span class="highlight3">(2 weeks)</span>
+Week 8:  "What about POS integration?"          <span class="highlight3">(1 month)</span>
+Week 10: "The system should send SMS too."      <span class="highlight3">(1 week)</span>
+
+Result: A 16-week project that takes <span class="highlight3">28 weeks.</span>
+
+Each request seemed reasonable.
+The cumulative effect is catastrophic.
+      </div>
+
+      <h2>Change Control Process</h2>
+      <div class="code-block">
+<span class="highlight">CHANGE CONTROL PROCESS</span>
+━━━━━━━━━━━━━━━━━━━━━━━
+Step 1: Receive change request (verbal or written)
+Step 2: Document it formally (Change Request Form)
+Step 3: Analyze impact (time, cost, quality, risk)
+Step 4: Present to Change Control Board for approval
+Step 5: If approved → update scope, plan, budget
+Step 6: If rejected → document decision and move on
+
+<span class="highlight2">CHANGE REQUEST #007 — BuildTrack</span>
+Request: Add customer loyalty point tracking
+Impact:  +3 weeks, +$22,000, regression testing needed
+Decision: [X] Deferred to Phase 2
+      </div>
+
+      <div class="callout callout-yellow">
+        <div class="callout-title">💡 The Magic of "No"</div>
+        "No" said without a process creates political problems. "No" with a Change Request process creates a paper trail that protects everyone — including the person who asked.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 6 Quiz</div>
+        <div id="quiz-d1m6"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m6">
+        <div class="tracker-title">Module 6 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m6',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m6',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m6',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m6',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m7', day: 1, num: 7,
+    title: 'Work Breakdown Structure',
+    tag: 'Day 1 · WBS',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 7</div>
+        <div class="module-h1">Work Breakdown<br>Structure (WBS)</div>
+        <p class="module-intro">How do you eat an elephant? One bite at a time. The WBS is how you cut the elephant — transforming a vague project into concrete tasks that real people can complete.</p>
+      </div>
+
+      <h2>The WBS Hierarchy</h2>
+      <div class="code-block">
+<span class="highlight">LEVEL 0:</span> Project
+<span class="highlight">LEVEL 1:</span> Major Deliverables (Phases or Components)
+<span class="highlight">LEVEL 2:</span> Sub-deliverables
+<span class="highlight2">LEVEL 3:</span> Work Packages (8–80 hours each)
+
+Rule: Keep breaking down until work packages are
+8-80 hours. Bigger = too vague. Smaller = micromanagement.
+      </div>
+
+      <h2>BuildTrack WBS</h2>
+      <div class="code-block" style="font-size:11.5px">
+<span class="highlight">BuildTrack Inventory Management System</span>
+├── <span class="highlight2">1.0</span> Project Management
+│   ├── 1.1 Project Initiation (Charter, Stakeholders)
+│   ├── 1.2 Planning (Plan, Requirements, WBS)
+│   └── 1.3 Ongoing PM (Reports, Risks, Comms)
+│
+├── <span class="highlight2">2.0</span> Requirements & Design
+│   ├── 2.1 Requirements (Interviews, FR, NFR docs)
+│   ├── 2.2 System Design (DB, Architecture, API)
+│   └── 2.3 UI/UX (Wireframes, Testing, Mockups)
+│
+├── <span class="highlight2">3.0</span> Development
+│   ├── 3.1 Backend (Auth, Catalog, Tracking, Alerts,
+│   │          Barcode, Reports)
+│   └── 3.2 Frontend (Login, Inventory UI, Alerts UI,
+│              Reports UI)
+│
+├── <span class="highlight2">4.0</span> Testing & QA
+│   ├── 4.1 Unit Testing
+│   ├── 4.2 Integration Testing
+│   ├── 4.3 Performance Testing
+│   ├── 4.4 Security Testing
+│   └── 4.5 User Acceptance Testing (UAT)
+│
+├── <span class="highlight2">5.0</span> Deployment
+│   ├── 5.1 Staging Environment Setup
+│   ├── 5.2 Production Environment Setup
+│   ├── 5.3 Data Migration
+│   └── 5.4 Go-Live
+│
+└── <span class="highlight2">6.0</span> Training & Closeout
+    ├── 6.1 Training Materials
+    ├── 6.2 Training Session 1
+    ├── 6.3 Training Session 2
+    ├── 6.4 Lessons Learned
+    └── 6.5 Documentation Handover
+      </div>
+
+      <h2>The 100% Rule</h2>
+      <div class="callout callout-yellow">
+        <div class="callout-title">Critical Rule</div>
+        The WBS must contain 100% of the project work — no more, no less. If a task isn't in the WBS, it won't be estimated, assigned, scheduled, or budgeted.
+      </div>
+
+      <p><strong>Commonly forgotten tasks in software projects:</strong> Code documentation, deployment scripts, environment setup, training material creation, bug fixes from UAT, security testing.</p>
+
+      <h2>WBS → Everything Else</h2>
+      <div class="code-block">
+WBS Item <span class="highlight">3.1.3: Inventory Tracking Engine</span>
+        ↓
+Tasks:  • Design inventory data model    (8 hrs)
+        • Implement stock addition API   (12 hrs)
+        • Implement stock deduction API  (12 hrs)
+        • Implement stock transfer logic  (8 hrs)
+        • Unit tests for all endpoints    (8 hrs)
+        Total: 48 hours ≈ 1.2 developer weeks
+        ↓
+Schedule: Developer A, <span class="highlight2">Weeks 6-7</span>
+        ↓
+Budget: 48 hrs × $65/hr = <span class="highlight2">$3,120</span>
+
+<span class="highlight3">One WBS item → Tasks → Schedule → Budget</span>
+The WBS is the DNA of your entire project plan.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 7 Quiz</div>
+        <div id="quiz-d1m7"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m7">
+        <div class="tracker-title">Module 7 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m7',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m7',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m7',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m7',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m8', day: 1, num: 8,
+    title: 'Risk Management',
+    tag: 'Day 1 · Risks',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 8</div>
+        <div class="module-h1">Risk Management</div>
+        <p class="module-intro">A weather forecaster doesn't stop a storm — they tell you it's coming so you can bring an umbrella. Risk management turns crises into inconveniences.</p>
+      </div>
+
+      <h2>The 4-Step Process</h2>
+      <div class="code-block">
+<span class="highlight">STEP 1: IDENTIFY</span> → What could go wrong?
+<span class="highlight">STEP 2: ANALYZE</span>  → How likely? How bad?
+<span class="highlight">STEP 3: PLAN</span>     → What will we do about it?
+<span class="highlight">STEP 4: MONITOR</span>  → Is it still a risk? Has it occurred?
+      </div>
+
+      <h2>The Risk Matrix</h2>
+      <div class="code-block">
+               IMPACT →
+         Low(1)  Med(2)  High(3)
+      ┌───────┬───────┬───────┐
+H(3)  │   3   │   6   │ <span class="highlight3">  9  </span> │ ← RED ZONE
+      ├───────┼───────┼───────┤
+M(2)  │   2   │   4   │<span class="highlight"> 6   </span> │ ← YELLOW
+      ├───────┼───────┼───────┤
+L(1)  │   1   │   2   │   3   │ ← GREEN
+      └───────┴───────┴───────┘
+
+Risk Score = Probability × Impact
+      </div>
+
+      <h2>BuildTrack Risk Register</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Risk</th><th>Description</th><th>Prob</th><th>Impact</th><th>Score</th><th>Strategy</th></tr>
+        <tr><td>R-001</td><td>Key dev leaves</td><td>2</td><td>3</td><td>6 ⚠️</td><td>Mitigate</td></tr>
+        <tr><td>R-002</td><td>Env access delays</td><td>3</td><td>2</td><td>6 ⚠️</td><td>Mitigate/Avoid</td></tr>
+        <tr><td>R-004</td><td>User resistance</td><td>2</td><td>3</td><td>6 ⚠️</td><td>Mitigate</td></tr>
+        <tr><td>R-007</td><td>Performance issues</td><td>2</td><td>3</td><td>6 ⚠️</td><td>Mitigate</td></tr>
+        <tr><td>R-006</td><td>Email service issues</td><td>1</td><td>2</td><td>2 ✅</td><td>Accept</td></tr>
+      </table></div>
+
+      <h2>Risk Response Strategies</h2>
+      <div class="code-block">
+<span class="highlight2">AVOID</span>    → Change plan to eliminate risk entirely
+           "Don't use that risky technology"
+
+<span class="highlight">MITIGATE</span> → Reduce probability or impact
+           "Document code; cross-train developer"
+
+<span class="highlight">TRANSFER</span> → Shift risk to someone else
+           "Buy insurance / SLA with vendor"
+
+<span class="highlight3">ACCEPT</span>   → Acknowledge and monitor
+           "If it happens, we'll deal with it then"
+
+<span class="highlight">R-001 Response (Dev leaves) → MITIGATE:</span>
+Cross-train 2nd developer on critical modules.
+$15,000 contingency budget for contractor.
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">Risk vs Issue</div>
+        A <strong>RISK</strong> is an uncertain event that MIGHT happen. An <strong>ISSUE</strong> is a risk that HAS happened. When a risk occurs, it moves from the Risk Register to the Issue Log — and you switch from planning to responding.
+      </div>
+
+      <div class="case-study">
+        <div class="case-title">Apollo 13 — Risk Management Saves Three Lives</div>
+        <p>When an oxygen tank exploded in 1970, what saved the astronauts wasn't luck — it was rigorous risk management. Every system had contingency plans. Failure scenarios had been simulated. Response protocols were pre-defined. Decision authority was clear. <strong>Risk management turned a near-catastrophe into a successful "failed mission."</strong></p>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 8 Quiz</div>
+        <div id="quiz-d1m8"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m8">
+        <div class="tracker-title">Module 8 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m8',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m8',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m8',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m8',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-accent" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'd1m9', day: 1, num: 9,
+    title: 'Agile vs Waterfall',
+    tag: 'Day 1 · Methodology',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day1">Day 1 · Module 9</div>
+        <div class="module-h1">Agile vs<br>Waterfall</div>
+        <p class="module-intro">Every PM gets asked: Agile or Waterfall? The honest answer is: it depends — and understanding when to use each is what separates a real PM from someone who learned vocabulary.</p>
+      </div>
+
+      <h2>Waterfall: The Sequential Approach</h2>
+      <div class="code-block">
+<span class="highlight">WATERFALL:</span>
+Requirements → Design → Dev → Testing → Deployment
+   (100%)      (100%)   (100%)  (100%)      ↓ Done
+
+Each phase 100% complete before next begins.
+Like reading ALL IKEA instructions before touching parts.
+
+<span class="highlight2">Works when:</span> Requirements stable, fixed-price contract,
+            regulated industry, short projects
+<span class="highlight3">Fails when:</span>  Requirements evolve (which is always in software)
+      </div>
+
+      <h2>Agile: The Iterative Approach</h2>
+      <div class="code-block">
+<span class="highlight">AGILE MANIFESTO (2001):</span>
+Individuals & interactions  OVER  processes & tools
+Working software            OVER  comprehensive docs
+Customer collaboration      OVER  contract negotiation
+Responding to change        OVER  following a plan
+
+<span class="highlight">AGILE CYCLE:</span>
+Sprint 1 (2 wks): Login + Catalog → Demo → Feedback
+Sprint 2 (2 wks): Stock Tracking  → Demo → Feedback
+Sprint 3 (2 wks): Alert System    → Demo → Feedback
+... continue until done
+      </div>
+
+      <h2>Side-by-Side Comparison</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Dimension</th><th>Waterfall</th><th>Agile</th></tr>
+        <tr><td>Planning</td><td>Upfront, detailed</td><td>Ongoing, iterative</td></tr>
+        <tr><td>Requirements</td><td>Defined at start</td><td>Evolve over time</td></tr>
+        <tr><td>Delivery</td><td>One big release</td><td>Incremental</td></tr>
+        <tr><td>Customer</td><td>Start and end only</td><td>Every sprint</td></tr>
+        <tr><td>Changes</td><td>Formal, expensive</td><td>Expected, embraced</td></tr>
+        <tr><td>Best For</td><td>Stable requirements</td><td>Changing needs</td></tr>
+      </table></div>
+
+      <h2>Scrum: Agile in Practice</h2>
+      <div class="code-block">
+<span class="highlight">SCRUM ROLES:</span>
+• Product Owner  → Prioritizes features (client voice)
+• Scrum Master   → Facilitates, removes blockers
+• Dev Team       → Builds the product
+
+<span class="highlight">SCRUM CEREMONIES:</span>
+• Sprint Planning   (start of sprint, 2-4 hrs)
+• Daily Standup     (every day, 15 min)
+• Sprint Review     (end, show working software)
+• Retrospective     (end, improve the process)
+
+<span class="highlight2">BUILDTRACK SPRINTS:</span>
+Sprint 1: Login + Dashboard
+Sprint 2: Product Catalog
+Sprint 3: Inventory Tracking
+Sprint 4: Alerts & Notifications
+Sprint 5: Barcode + Reports
+Sprint 6: UAT & Bug Fixes
+Sprint 7: Deploy & Train
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">🔀 The Reality: Hybrid</div>
+        Most real projects use Waterfall-style upfront planning (for scope and contract), then Agile sprints for development, then Waterfall-style formal delivery. This is what you'll likely do on BuildTrack.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title">❓ Module 9 Quiz</div>
+        <div id="quiz-d1m9"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d1m9">
+        <div class="tracker-title">Day 1 Complete! 🎉</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m9',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m9',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m9',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d1m9',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="filterDay(2);goToModule('d2m1')">Start Day 2 →</button>
+        </div>
+      </div>
+    `
+  },
+
+  // ===== DAY 2 =====
+  {
+    id: 'd2m1', day: 2, num: 1,
+    title: 'Sprint Planning & Agile Workflows',
+    tag: 'Day 2 · Execution',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 1</div>
+        <div class="module-h1">Sprint Planning &<br>Agile Workflows</div>
+        <p class="module-intro day2">Day 1 taught you to think like a PM. Day 2 teaches you to act like one. Sprint planning is where strategy becomes executable work.</p>
+      </div>
+
+      <div class="day2-content">
+
+      <h2>The Product Backlog: Your Master List</h2>
+      <p>The Product Backlog is the single, ordered list of everything the system needs. It's owned by the <strong>Product Owner</strong>, constantly refined, and never truly "done" until the project ends.</p>
+
+      <div class="code-block">
+<span class="highlight2">BUILDTRACK PRODUCT BACKLOG (excerpt)</span>
+Priority  │ Story                                    │ Points
+──────────┼──────────────────────────────────────────┼───────
+1         │ User can log in with email/password      │   3
+2         │ Admin can create user accounts           │   2
+3         │ View all products in inventory           │   5
+4         │ Add new product to inventory             │   3
+5         │ Edit product details                     │   2
+6         │ Update stock quantity manually           │   5
+7         │ System sends low stock email alert       │   8
+8         │ Search products by name or SKU           │   3
+9         │ Scan barcode to update stock             │  13
+10        │ Generate PDF monthly report              │   8
+      </div>
+
+      <h2>User Stories: The Right Way to Write Requirements</h2>
+      <p>User stories capture requirements from the user's perspective. Format: <em>"As a [role], I want [action] so that [benefit]"</em></p>
+
+      <div class="code-block">
+<span class="highlight2">GOOD USER STORIES — BuildTrack</span>
+
+"As a <span class="highlight">warehouse staff member</span>,
+ I want to scan a product barcode
+ so that I can update stock without manual typing."
+
+"As an <span class="highlight">inventory manager</span>,
+ I want to receive an email alert when any product
+ falls below its threshold
+ so that I can reorder before we run out."
+
+"As an <span class="highlight">admin</span>,
+ I want to view a log of all inventory changes
+ with who made them and when
+ so that I can audit any discrepancies."
+
+Each story also needs <span class="highlight3">Acceptance Criteria:</span>
+Given [context], When [action], Then [expected result]
+      </div>
+
+      <h2>Sprint Planning Ceremony</h2>
+      <p>Sprint Planning happens at the start of each sprint. The team answers two questions:</p>
+      <ol>
+        <li><strong>What can we deliver this sprint?</strong> (Sprint Goal)</li>
+        <li><strong>How will we get it done?</strong> (Task breakdown)</li>
+      </ol>
+
+      <div class="code-block">
+<span class="highlight2">SPRINT 3 PLANNING — BuildTrack</span>
+Sprint Goal: "Users can track live inventory movements"
+Duration: 2 weeks (10 working days)
+Team velocity: ~20 story points per sprint
+
+<span class="highlight">Selected from backlog:</span>
+┌─────────────────────────────────────────┬────────┐
+│ Story                                   │ Points │
+├─────────────────────────────────────────┼────────┤
+│ Update stock quantity manually          │   5    │
+│ View stock transaction history          │   5    │
+│ Stock quantity validation (no negatives)│   3    │
+│ Filter inventory by category            │   5    │
+│ Export inventory to CSV                 │   2    │
+├─────────────────────────────────────────┼────────┤
+│ TOTAL                                   │  20    │
+└─────────────────────────────────────────┴────────┘
+      </div>
+
+      <h2>The Daily Standup (15 minutes, no more)</h2>
+      <p>Three questions. Every person. Every day. No exceptions, no tangents.</p>
+      <div class="code-block">
+1. What did I complete <span class="highlight">yesterday</span>?
+2. What will I complete <span class="highlight2">today</span>?
+3. Are there any <span class="highlight3">blockers</span>?
+
+<span class="highlight">Rules:</span>
+• Stand up (keeps it short)
+• Same time, same place
+• PM/Scrum Master: takes notes on blockers
+• Detailed discussions happen AFTER the standup
+
+<span class="highlight3">Anti-patterns to avoid:</span>
+• Status reports to the PM (not the point)
+• Problem-solving during standup (defer it)
+• People joining late (disrespects the team)
+      </div>
+
+      <h2>Sprint Review vs Retrospective</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Ceremony</th><th>Purpose</th><th>Attendees</th><th>Output</th></tr>
+        <tr><td>Sprint Review</td><td>Show working software, get feedback</td><td>Team + stakeholders</td><td>Feedback, updated backlog</td></tr>
+        <tr><td>Retrospective</td><td>Improve how the team works</td><td>Team only</td><td>Action items for next sprint</td></tr>
+      </table></div>
+
+      <div class="code-block">
+<span class="highlight2">RETROSPECTIVE FORMAT:</span>
+What went <span class="highlight2">well</span>?      (keep doing)
+What went <span class="highlight3">wrong</span>?     (stop doing)
+What should we <span class="highlight">try</span>?   (start doing)
+
+<span class="highlight">BuildTrack Sprint 3 Retro example:</span>
+Well:  Barcode research done ahead of time
+Wrong: UAT environment wasn't ready until Day 3
+Try:   Pre-sprint environment checklist
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">🔑 Velocity Matters</div>
+        Track your team's story points per sprint (velocity). After 3 sprints, you have a reliable forecasting tool. If velocity is 18pts/sprint and you have 54pts remaining, you know you need 3 more sprints.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 1 Quiz</div>
+        <div id="quiz-d2m1"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m1">
+        <div class="tracker-title day2">Module 1 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m1',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m1',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m1',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m1',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m2', day: 2, num: 2,
+    title: 'Task Estimation Techniques',
+    tag: 'Day 2 · Estimation',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 2</div>
+        <div class="module-h1">Task Estimation<br>Techniques</div>
+        <p class="module-intro day2">Estimation is one of the hardest skills in PM. Get it wrong and your project is doomed before it starts. Here are the techniques that actually work.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>Why Estimation Is Hard</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">Hofstadter's Law</div>
+        "It always takes longer than you expect, even when you take into account Hofstadter's Law." Development tasks are cognitively complex, dependent on unknowns, and affected by interruptions, context-switching, and undiscovered complexity.
+      </div>
+
+      <h2>Technique 1: Story Points (Agile)</h2>
+      <p>Story points measure <strong>relative complexity</strong>, not time. Use the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21.</p>
+      <div class="code-block">
+<span class="highlight2">STORY POINT REFERENCE — BuildTrack</span>
+
+1 pt  → Fix a typo or change a label
+2 pts → Add a filter to an existing list
+3 pts → Build a simple CRUD form
+5 pts → Build a complex feature with validation
+8 pts → Email alert system with template engine
+13 pts → Barcode scanner integration (unknown SDK)
+21 pts → Full reporting engine (complex queries + PDF)
+
+<span class="highlight">Key rule:</span> If a story is 21+ points, break it down.
+It's too big to estimate reliably.
+      </div>
+
+      <h2>Technique 2: Planning Poker</h2>
+      <p>The team estimates together to surface different assumptions and knowledge gaps.</p>
+      <div class="code-block">
+<span class="highlight">HOW PLANNING POKER WORKS:</span>
+
+1. PM reads the user story aloud
+2. Each team member privately picks a card (1,2,3,5,8,13,21)
+3. All reveal simultaneously
+4. Outliers explain their reasoning
+5. Discuss, then re-estimate until consensus
+
+<span class="highlight2">BuildTrack example:</span>
+Story: "Barcode scanner integration"
+Dev A: 8  │  Dev B: 21  │  QA: 13
+
+Dev B says: "The SDK docs are terrible. I've worked
+with this vendor before — always underdocumented."
+Team decides: <span class="highlight3">13 points</span> (and adds a risk note)
+
+<span class="highlight3">Value:</span> You just discovered a hidden risk through estimation.
+      </div>
+
+      <h2>Technique 3: Three-Point Estimation (PERT)</h2>
+      <p>Use three scenarios for more realistic estimates.</p>
+      <div class="code-block">
+<span class="highlight">THREE-POINT FORMULA:</span>
+
+E = (O + 4M + P) / 6
+
+O = Optimistic (best case)
+M = Most Likely (realistic)
+P = Pessimistic (worst case)
+
+<span class="highlight2">BuildTrack example:</span>
+Task: Inventory Tracking Engine
+
+O = 32 hours (everything goes smoothly)
+M = 48 hours (normal complexity)
+P = 80 hours (schema redesign needed)
+
+E = (32 + 4×48 + 80) / 6 = (32 + 192 + 80) / 6
+E = 304 / 6 = <span class="highlight">50.7 hours</span>
+
+Budget 51 hours, not 32. The optimist dies first.
+      </div>
+
+      <h2>Technique 4: T-Shirt Sizing</h2>
+      <p>Quick, rough sizing for early-stage planning when detail is low.</p>
+      <div class="code-block">
+XS = < 4 hours      (label change, config update)
+S  = 4–8 hours      (simple feature addition)
+M  = 1–3 days       (standard feature)
+L  = 1–2 weeks      (complex feature, multiple parts)
+XL = 2–4 weeks      (major system component)
+XXL = too big, break it down!
+      </div>
+
+      <h2>Estimation Anti-Patterns to Avoid</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Anti-Pattern</th><th>Why It's Dangerous</th></tr>
+        <tr><td>Manager sets deadline, team estimates to fit</td><td>Fantasy numbers; sets team up to fail</td></tr>
+        <tr><td>Estimates without the person doing the work</td><td>PM estimates developer tasks without them</td></tr>
+        <tr><td>No buffer for unknowns</td><td>Every project has surprises — plan for them</td></tr>
+        <tr><td>Estimating in isolation</td><td>Misses dependencies and integration complexity</td></tr>
+        <tr><td>Committing first estimates</td><td>Initial estimates are always rough — refine them</td></tr>
+      </table></div>
+
+      <div class="callout callout-yellow">
+        <div class="callout-title">💡 The Golden Rule</div>
+        Always add 20-30% buffer to your estimates for integration, testing, bug fixes, and the unknown unknowns. Projects that say "we have no buffer" always need buffer.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 2 Quiz</div>
+        <div id="quiz-d2m2"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m2">
+        <div class="tracker-title day2">Module 2 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m2',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m2',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m2',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m2',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m3', day: 2, num: 3,
+    title: 'Project Scheduling',
+    tag: 'Day 2 · Scheduling',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 3</div>
+        <div class="module-h1">Project<br>Scheduling</div>
+        <p class="module-intro day2">A schedule isn't a wish list. It's a commitment, a communication tool, and a monitoring instrument. Building it correctly from the WBS is how you stay in control.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>Building the Schedule: 5 Steps</h2>
+      <div class="code-block">
+Step 1: List all WBS work packages
+Step 2: Define <span class="highlight">dependencies</span> (what must finish before what starts?)
+Step 3: Estimate <span class="highlight2">duration</span> for each task
+Step 4: Assign <span class="highlight">resources</span> to each task
+Step 5: Identify the <span class="highlight3">Critical Path</span>
+      </div>
+
+      <h2>Dependencies</h2>
+      <div class="code-block">
+<span class="highlight">DEPENDENCY TYPES:</span>
+
+FS (Finish-to-Start):  Most common
+  "You can't start testing until dev is done"
+
+SS (Start-to-Start):
+  "Training can start when development starts (not after)"
+
+FF (Finish-to-Finish):
+  "Documentation finishes when development finishes"
+
+<span class="highlight2">BuildTrack dependencies:</span>
+DB Schema → Backend API → Frontend UI → Testing → UAT
+           ↑
+   Can't build API without knowing the schema!
+      </div>
+
+      <h2>The Critical Path</h2>
+      <p>The Critical Path is the <strong>longest sequence of dependent tasks</strong> that determines the project's minimum duration. Any delay on a critical path task = project delay.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK CRITICAL PATH (simplified):</span>
+
+[Requirements: 2wk] → [Design: 2wk] → [Backend Dev: 6wk]
+                                              ↓
+                                     [Frontend Dev: 4wk]
+                                              ↓
+                                       [Testing: 2wk]
+                                              ↓
+                                        [UAT: 2wk]
+                                              ↓
+                                     [Deploy+Train: 2wk]
+
+Total Critical Path: <span class="highlight3">16 weeks minimum</span>
+
+Non-critical: Training materials, documentation
+(can be done in parallel — they have "float/slack")
+      </div>
+
+      <h2>Gantt Chart Overview</h2>
+      <p>A Gantt chart visualizes the schedule — tasks on vertical axis, time on horizontal. Critical path tasks are usually highlighted.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK GANTT (text representation)</span>
+Week: 1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16
+──────────────────────────────────────────────────────
+Requirements ████
+Design          ████
+DB/Architecture    ██
+Backend Dev           ████████████
+Frontend Dev              ████████████
+QA Testing                            ████
+UAT                                       ████
+Deploy/Train                                  ████
+Training Docs     ████████ (parallel, non-critical)
+      </div>
+
+      <h2>Schedule Management Tips</h2>
+      <ul>
+        <li><strong>Never schedule at 100% capacity.</strong> People get sick, attend meetings, context-switch. Plan for 70–80% utilization.</li>
+        <li><strong>Add milestones.</strong> Key checkpoints (e.g., "Backend complete", "UAT start") create accountability and visibility.</li>
+        <li><strong>Use baseline vs actual.</strong> Once the schedule is approved, "baseline" it. Track actuals against it — this reveals drift early.</li>
+        <li><strong>Update weekly.</strong> A schedule updated monthly is a fiction. Update it every week with actual progress.</li>
+      </ul>
+
+      <div class="case-study">
+        <div class="case-title">The Sydney Opera House — 10 Years Late, 14x Over Budget</div>
+        <p>Original estimate: 4 years, $7M. Actual: 14 years, $102M. The primary cause was starting construction before architectural designs were complete — creating massive rework. The roof construction began before engineers knew how to build it. <strong>Schedule compression without proper sequencing destroys projects.</strong></p>
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 3 Quiz</div>
+        <div id="quiz-d2m3"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m3">
+        <div class="tracker-title day2">Module 3 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m3',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m3',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m3',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m3',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m4', day: 2, num: 4,
+    title: 'Budgeting Basics',
+    tag: 'Day 2 · Budget',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 4</div>
+        <div class="module-h1">Budgeting<br>Basics</div>
+        <p class="module-intro day2">Budget management isn't accounting — it's forecasting, decision-making, and communication. A PM who can't talk money loses credibility with every executive stakeholder.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>Building the Budget</h2>
+      <div class="code-block">
+<span class="highlight">BUILDTRACK BUDGET BREAKDOWN — $180,000</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<span class="highlight2">LABOR COSTS</span>                              $142,000
+  PM (16 wks × 20 hrs × $85/hr)            $27,200
+  Backend Dev (16 wks × 35 hrs × $90/hr)   $50,400
+  Frontend Dev (16 wks × 30 hrs × $80/hr)  $38,400
+  Designer (8 wks × 30 hrs × $75/hr)       $18,000
+  QA Engineer (8 wks × 30 hrs × $70/hr)    $16,800
+  Business Analyst (4 wks × 20 hrs × $80)   $6,400
+
+<span class="highlight2">INFRASTRUCTURE / TOOLS</span>                   $8,000
+  Cloud hosting (AWS/Azure) — 16 weeks       $3,200
+  Dev tools, licenses, services              $2,800
+  Barcode scanner SDK license                $2,000
+
+<span class="highlight2">CONTINGENCY RESERVE (10%)</span>               $15,000
+  (For known risks and unknowns)
+
+<span class="highlight2">PROJECT MANAGEMENT RESERVE (5%)</span>          $5,000
+  (For approved change requests only)
+
+<span class="highlight3">Management reserve held by sponsor</span>       $10,000
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TOTAL                                      $180,000
+      </div>
+
+      <h2>Budget Tracking: Earned Value Analysis</h2>
+      <div class="code-block">
+<span class="highlight">THREE CORE METRICS:</span>
+
+PV (Planned Value):   What should be done by now?
+EV (Earned Value):    What's actually done?
+AC (Actual Cost):     What have we spent?
+
+<span class="highlight2">DERIVED METRICS:</span>
+
+SV (Schedule Variance) = EV - PV
+  Negative → behind schedule
+  Positive → ahead of schedule
+
+CV (Cost Variance) = EV - AC
+  Negative → over budget
+  Positive → under budget
+
+SPI (Schedule Performance Index) = EV / PV
+  < 1.0 → behind schedule
+
+CPI (Cost Performance Index) = EV / AC
+  < 1.0 → over budget (each $1 spending = <$1 of value)
+
+<span class="highlight3">BuildTrack Week 8 example:</span>
+PV = $90,000  (should have spent this by now)
+EV = $80,000  (actually delivered this much work)
+AC = $95,000  (actually spent this much)
+
+SV = $80K - $90K = <span class="highlight3">-$10K (behind schedule)</span>
+CV = $80K - $95K = <span class="highlight3">-$15K (over budget)</span>
+
+This project needs immediate corrective action!
+      </div>
+
+      <h2>Common Budget Mistakes</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Mistake</th><th>Consequence</th><th>Prevention</th></tr>
+        <tr><td>No contingency reserve</td><td>Every surprise = crisis</td><td>10% reserve minimum</td></tr>
+        <tr><td>Tracking spend but not value</td><td>Don't know if spend is producing results</td><td>Use EVM</td></tr>
+        <tr><td>Monthly reviews only</td><td>By the time you see a problem, it's too late</td><td>Weekly tracking</td></tr>
+        <tr><td>Optimistic labor estimates</td><td>Always over budget on people costs</td><td>Use actuals from past projects</td></tr>
+      </table></div>
+
+      <div class="callout callout-yellow">
+        <div class="callout-title">💰 Budget Communication Rule</div>
+        Never surprise a sponsor with a budget issue. If you see CPI trending below 1.0 for two consecutive weeks, escalate immediately. A PM who says "we have a small overage" in Week 12 when the trend was visible in Week 6 has failed.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 4 Quiz</div>
+        <div id="quiz-d2m4"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m4">
+        <div class="tracker-title day2">Module 4 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m4',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m4',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m4',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m4',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m5', day: 2, num: 5,
+    title: 'Communication Strategies',
+    tag: 'Day 2 · Communication',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 5</div>
+        <div class="module-h1">Communication<br>Strategies</div>
+        <p class="module-intro day2">90% of a PM's job is communication. The question isn't whether to communicate — it's what to say, to whom, when, and in what format.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>The Communication Plan</h2>
+      <div class="code-block">
+<span class="highlight">BUILDTRACK COMMUNICATION PLAN</span>
+┌──────────────────┬──────────────────────┬───────┬────────────┐
+│ Audience         │ What                 │ When  │ How        │
+├──────────────────┼──────────────────────┼───────┼────────────┤
+│ CTO (Sponsor)    │ Status: RAG, risks,  │Weekly │ Email +    │
+│                  │ budget, milestones   │ Fri   │ 30min call │
+├──────────────────┼──────────────────────┼───────┼────────────┤
+│ IT Director      │ Technical decisions, │ 2x/wk │ Standup    │
+│                  │ environment issues   │       │ + Slack    │
+├──────────────────┼──────────────────────┼───────┼────────────┤
+│ Dev Team         │ Sprint tasks,        │ Daily │ Standup +  │
+│                  │ blockers, priorities │       │ Jira       │
+├──────────────────┼──────────────────────┼───────┼────────────┤
+│ Warehouse Staff  │ Progress updates,    │Monthly│ Email +    │
+│                  │ demo invites         │       │ demos      │
+└──────────────────┴──────────────────────┴───────┴────────────┘
+      </div>
+
+      <h2>The Weekly Status Report</h2>
+      <p>Your most important regular communication artifact. Should take 15 minutes to read and 30 minutes to write.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK STATUS REPORT — Week 8</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Overall Status: <span class="highlight3">🔴 AT RISK</span>
+(Red = needs attention / Yellow = watch / Green = on track)
+
+<span class="highlight2">ACCOMPLISHMENTS THIS WEEK:</span>
+• Backend inventory tracking API: complete ✅
+• Database performance: optimized (2.1s → 0.8s avg) ✅
+• Barcode SDK: initial integration in progress
+
+<span class="highlight3">ISSUES & RISKS:</span>
+• Barcode SDK integration more complex than estimated
+  → 3 days behind on Sprint 3
+  → Mitigation: carried over to Sprint 4, scope reduced
+• TechMart still hasn't provided staging env credentials
+  → Escalated to Marcus Webb; deadline: Friday
+
+<span class="highlight2">NEXT WEEK FOCUS:</span>
+• Complete barcode integration
+• Begin alert notification system
+• Staging environment setup (pending credentials)
+
+Budget: $85,000 spent of $180,000 (47%) | Week 8 of 16 (50%)
+      </div>
+
+      <h2>Difficult Conversations</h2>
+      <p>Delivering bad news is a core PM skill. Use the SBI framework:</p>
+      <div class="code-block">
+<span class="highlight">SBI FRAMEWORK:</span>
+<span class="highlight2">S</span>ituation: Describe the specific situation
+<span class="highlight2">B</span>ehavior:  Describe what happened (factually)
+<span class="highlight2">I</span>mpact:    Describe the effect on the project
+
+<span class="highlight">Example — telling CTO the project is delayed:</span>
+
+"Sarah, I want to update you on BuildTrack's timeline.
+[Situation] During Sprint 3, we discovered the barcode
+SDK integration requires a custom middleware layer we
+didn't plan for.
+[Behavior] This has added approximately 8 development
+days to our backend work.
+[Impact] Our current projection has us completing
+2 weeks later than planned — Week 18 instead of 16.
+I've already adjusted the schedule and have three
+options I'd like to walk you through for your decision."
+
+<span class="highlight3">Key: Bring problems WITH solutions. Never just problems.</span>
+      </div>
+
+      <h2>Meeting Management</h2>
+      <ul>
+        <li><strong>Every meeting needs an agenda</strong> sent 24 hours before. No agenda = no meeting.</li>
+        <li><strong>Assign a note-taker</strong> and share decisions + action items within 2 hours after.</li>
+        <li><strong>Action items must have an owner and a date.</strong> "We'll look into that" is not an action item.</li>
+        <li><strong>End 5 minutes early.</strong> It respects people's time and they'll actually show up.</li>
+      </ul>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 5 Quiz</div>
+        <div id="quiz-d2m5"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m5">
+        <div class="tracker-title day2">Module 5 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m5',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m5',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m5',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m5',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m6', day: 2, num: 6,
+    title: 'Project Documentation',
+    tag: 'Day 2 · Docs',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 6</div>
+        <div class="module-h1">Project<br>Documentation</div>
+        <p class="module-intro day2">Documentation isn't bureaucracy — it's institutional memory, dispute resolution, and onboarding acceleration. The question isn't whether to document, it's what to document and how much.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>The PM Documentation Stack</h2>
+      <div class="code-block">
+<span class="highlight">ESSENTIAL DOCUMENTS (must have):</span>
+┌─────────────────────────┬──────────────────────────────────┐
+│ Document                │ Purpose                          │
+├─────────────────────────┼──────────────────────────────────┤
+│ Project Charter         │ Official authorization           │
+│ Scope Statement         │ What's in/out                    │
+│ Requirements Document   │ What to build (FR + NFR)         │
+│ Work Breakdown Structure│ How it breaks into tasks         │
+│ Project Schedule        │ When each task happens           │
+│ Risk Register           │ What could go wrong              │
+│ Communication Plan      │ Who gets told what, when         │
+│ Status Reports          │ Weekly health check              │
+│ Change Request Log      │ All scope changes tracked        │
+│ Lessons Learned         │ What to repeat/avoid next time   │
+└─────────────────────────┴──────────────────────────────────┘
+
+<span class="highlight2">AGILE-SPECIFIC:</span>
+Product Backlog, Sprint Plans, Velocity Chart,
+Definition of Done, Retrospective Notes
+      </div>
+
+      <h2>Definition of Done (DoD)</h2>
+      <p>One of the most important documents in Agile. Prevents endless "almost done" situations.</p>
+
+      <div class="code-block">
+<span class="highlight">BUILDTRACK DEFINITION OF DONE</span>
+A user story is DONE when ALL of these are true:
+
+<span class="highlight2">Code</span>
+  [ ] Feature built and working as described
+  [ ] Code reviewed by at least 1 other developer
+  [ ] Unit tests written and passing
+  [ ] No known critical bugs
+
+<span class="highlight2">Quality</span>
+  [ ] QA tested against acceptance criteria
+  [ ] Meets performance NFRs (under 2 sec load)
+  [ ] Security review passed (if data-sensitive)
+
+<span class="highlight2">Integration</span>
+  [ ] Merged to main branch (no conflicts)
+  [ ] Works in staging environment
+
+<span class="highlight2">Documentation</span>
+  [ ] Code documented (complex functions)
+  [ ] API documentation updated (if applicable)
+
+<span class="highlight3">If ANY box is unchecked, the story is NOT done.</span>
+      </div>
+
+      <h2>Meeting Notes Template</h2>
+      <div class="code-block">
+<span class="highlight">MEETING NOTES — BuildTrack Sprint 4 Planning</span>
+Date: [Date] | Attendees: PM, Dev Lead, QA Lead
+Duration: 90 minutes
+
+<span class="highlight2">DECISIONS MADE:</span>
+• Sprint 4 goal: Complete alert system + barcode MVP
+• Barcode feature: minimum viable (no auto-reorder)
+• Performance testing: start Week 12
+
+<span class="highlight2">ACTION ITEMS:</span>
+┌────────────────────────────────┬──────────┬──────────┐
+│ Action                         │ Owner    │ Due Date │
+├────────────────────────────────┼──────────┼──────────┤
+│ Get staging env credentials    │ PM       │ Tue EOD  │
+│ Design email alert template    │ Designer │ Wed EOD  │
+│ Set up barcode test environment│ Dev Lead │ Thu EOD  │
+└────────────────────────────────┴──────────┴──────────┘
+
+<span class="highlight3">Next meeting: Sprint 4 Kickoff — Monday 9am</span>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">📏 The Documentation Sweet Spot</div>
+        Too little documentation = institutional amnesia, disputes, onboarding nightmares. Too much = nobody reads it, maintaining it takes more time than doing the work. Aim for: document decisions (not discussions), document "why" (not just "what"), and document anything you'd need to explain more than twice.
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 6 Quiz</div>
+        <div id="quiz-d2m6"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m6">
+        <div class="tracker-title day2">Module 6 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m6',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m6',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m6',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m6',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m7', day: 2, num: 7,
+    title: 'PM Tools (Jira, Trello, Notion)',
+    tag: 'Day 2 · Tools',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 7</div>
+        <div class="module-h1">PM Tools<br>Jira · Trello · Notion</div>
+        <p class="module-intro day2">Tools don't make you a PM. But the right tools, used properly, multiply your effectiveness. Here's a practical guide to the tools you'll actually use.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>Tool Selection Framework</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Tool</th><th>Best For</th><th>Team Size</th><th>Complexity</th></tr>
+        <tr><td>Trello</td><td>Simple Kanban, visual boards</td><td>2-10</td><td>Low-Medium</td></tr>
+        <tr><td>Notion</td><td>Docs + tasks + wiki combined</td><td>2-30</td><td>Medium</td></tr>
+        <tr><td>Jira</td><td>Full Agile (Scrum + Kanban), enterprise</td><td>5-500</td><td>Medium-High</td></tr>
+        <tr><td>Asana</td><td>Task management, cross-team</td><td>5-100</td><td>Medium</td></tr>
+        <tr><td>MS Project</td><td>Waterfall, Gantt-heavy projects</td><td>Any</td><td>High</td></tr>
+      </table></div>
+
+      <h2>Jira for BuildTrack</h2>
+      <p>Jira is the industry standard for software projects. Here's how to structure BuildTrack in Jira:</p>
+
+      <div class="code-block">
+<span class="highlight">JIRA STRUCTURE — BuildTrack</span>
+
+Project: BuildTrack (BTK)
+Board Type: Scrum
+
+<span class="highlight2">EPICS</span> (large feature areas):
+  BTK-EPIC-1: User Authentication & Roles
+  BTK-EPIC-2: Inventory Management Core
+  BTK-EPIC-3: Alert & Notification System
+  BTK-EPIC-4: Barcode Integration
+  BTK-EPIC-5: Reporting Module
+
+<span class="highlight2">STORIES</span> (user stories under each epic):
+  BTK-45: As a warehouse staff, I can update stock qty
+  BTK-46: As a manager, I can view transaction history
+
+<span class="highlight2">TASKS</span> (technical tasks under stories):
+  BTK-45-1: Design DB schema for stock transactions
+  BTK-45-2: Build PATCH /inventory/{id}/quantity endpoint
+  BTK-45-3: Write unit tests for stock update
+
+<span class="highlight2">BUGS</span>: Issues found in testing
+  BTK-BUG-12: Stock count goes negative on concurrent update
+      </div>
+
+      <h2>The Jira Board in Action</h2>
+      <div class="code-block">
+<span class="highlight">SPRINT 3 BOARD STATE — Week 6, Day 3</span>
+
+TO DO          │ IN PROGRESS    │ IN REVIEW      │ DONE
+───────────────┼────────────────┼────────────────┼────────────
+BTK-52         │ BTK-45 (Dev A) │ BTK-42 (QA)    │ BTK-38 ✅
+Export CSV     │ Stock update   │ Login module   │ DB Schema
+               │                │                │
+BTK-53         │ BTK-46 (Dev B) │ BTK-43 (QA)    │ BTK-39 ✅
+Category filter│ Txn history    │ Dashboard      │ Auth API
+               │                │                │
+               │ BTK-47 (Dev A) │                │ BTK-40 ✅
+               │ CSV export     │                │ User roles
+      </div>
+
+      <h2>Notion for PM Documentation</h2>
+      <div class="code-block">
+<span class="highlight">RECOMMENDED NOTION WORKSPACE — BuildTrack</span>
+
+📁 BuildTrack Project
+  📄 Project Charter
+  📄 Scope Statement
+  📄 Risk Register (as a database)
+  📄 Stakeholder Register (as a database)
+  📄 Meeting Notes (as a database, by date)
+  📄 Decision Log
+  📄 Lessons Learned
+
+  📁 Sprints
+    📄 Sprint 1 — Goals, completed stories, retro
+    📄 Sprint 2 — Goals, completed stories, retro
+    ...
+
+  📁 Requirements
+    📄 Functional Requirements
+    📄 Non-Functional Requirements
+    📄 Wireframes (embed Figma links)
+      </div>
+
+      <h2>Pro Tips for Jira</h2>
+      <ul>
+        <li><strong>Use labels for priority:</strong> P1-Critical, P2-High, P3-Medium, P4-Low</li>
+        <li><strong>Velocity charts</strong> are your forecasting tool — check them after Sprint 2</li>
+        <li><strong>Burndown charts</strong> show if your sprint is on track in real time</li>
+        <li><strong>Link stories to epics</strong> so you can see feature-level progress</li>
+        <li><strong>Resolution statuses:</strong> Won't Fix, Duplicate, Cannot Reproduce — use them to keep the backlog clean</li>
+      </ul>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 7 Quiz</div>
+        <div id="quiz-d2m7"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m7">
+        <div class="tracker-title day2">Module 7 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m7',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m7',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m7',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m7',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m8', day: 2, num: 8,
+    title: 'Managing a Software Project End-to-End',
+    tag: 'Day 2 · End-to-End',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 8</div>
+        <div class="module-h1">Managing a Software<br>Project End-to-End</div>
+        <p class="module-intro day2">This module synthesizes everything. We walk through BuildTrack from contract signing to go-live — with the actual decisions, pivots, and judgment calls you'll face in real projects.</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>Week 1-2: Initiation</h2>
+      <div class="code-block">
+<span class="highlight">YOUR ACTIONS:</span>
+✓ Run stakeholder kickoff meeting
+✓ Draft and get Project Charter signed
+✓ Build Stakeholder Register with RACI
+✓ Set up Jira + Notion workspace
+✓ Create Communication Plan
+✓ Schedule all recurring meetings (standups, reviews)
+
+<span class="highlight2">KEY DECISION POINT:</span>
+CTO wants daily updates. <span class="highlight3">You push back:</span>
+"Daily updates will pull me from coordination work
+and interrupt the team. I'll send a Friday digest with
+a traffic-light status, and I'll call you immediately
+if anything turns red. Would that work?"
+→ She agrees. Boundary set professionally.
+      </div>
+
+      <h2>Week 3-4: Requirements & Planning</h2>
+      <div class="code-block">
+<span class="highlight">YOUR ACTIONS:</span>
+✓ Run 3 stakeholder interviews (CTO, IT Dir, Warehouse)
+✓ Observe warehouse staff using Excel for 2 hours
+✓ Document all FRs and NFRs
+✓ MoSCoW prioritization session with stakeholders
+✓ Get requirements sign-off (critical — freeze the scope)
+✓ Build WBS and project schedule
+✓ Complete Risk Register with response plans
+✓ Finalize budget allocation
+
+<span class="highlight2">DISCOVERY FROM WAREHOUSE OBSERVATION:</span>
+Staff enters the same item multiple times when distracted.
+<span class="highlight3">New requirement uncovered:</span> FR-012 — system must
+prevent duplicate SKU entries and warn on similar names.
+This wasn't in any interview. <em>That's why you observe.</em>
+      </div>
+
+      <h2>Week 5-12: Execution (Sprints 1-4)</h2>
+      <div class="code-block">
+<span class="highlight">SPRINT CADENCE (each sprint):</span>
+
+Monday:    Sprint Planning (2 hrs) → Sprint Backlog set
+Daily:     15-min standup → blockers captured
+Wednesday: Mid-sprint check → on track?
+Friday:    Update Jira, send status report
+Last day:  Sprint Review (demo) → Retrospective
+
+<span class="highlight2">WEEK 7 CRISIS:</span>
+Barcode SDK integration fails. Dev estimates +8 days.
+This pushes go-live by 2 weeks.
+
+<span class="highlight3">YOUR RESPONSE PROCESS:</span>
+1. Don't panic. Assess options with dev lead.
+2. Option A: Accept +2 week delay (cost +$18K)
+3. Option B: Reduce barcode scope to MVP
+4. Option C: Add contractor for 2 weeks ($8K)
+5. Present all three to CTO with your recommendation
+6. CTO chooses Option B (scope reduction)
+7. Update scope document, Jira, budget, schedule
+8. Communicate to all stakeholders same day
+
+<span class="highlight">This is project management. Not panic — process.</span>
+      </div>
+
+      <h2>Week 13-14: UAT</h2>
+      <div class="code-block">
+<span class="highlight">USER ACCEPTANCE TESTING:</span>
+
+UAT is where real users test the real system.
+Not QA — actual warehouse staff and managers.
+
+<span class="highlight2">UAT PROCESS FOR BUILDTRACK:</span>
+1. Define UAT test scenarios (based on real workflows)
+2. Train 5 warehouse staff as UAT testers
+3. Run structured sessions (scripted + exploratory)
+4. Capture all issues in Jira as bugs
+5. Triage: Critical (must fix before go-live)
+           Major (must fix — negotiable timeline)
+           Minor (can fix post-launch)
+6. Fix critical bugs → re-test → sign-off
+
+<span class="highlight3">UAT sign-off is the client's formal acceptance.</span>
+Don't go live without it. Get it in writing.
+      </div>
+
+      <h2>Week 15-16: Deployment & Training</h2>
+      <div class="code-block">
+<span class="highlight">GO-LIVE CHECKLIST:</span>
+[ ] All critical UAT bugs resolved
+[ ] Production environment provisioned and tested
+[ ] Data migration validated (test with real data copy)
+[ ] Rollback plan documented and tested
+[ ] All staff trained (minimum 80% attendance)
+[ ] Support contact list distributed to all users
+[ ] Monitoring and alerting configured
+[ ] Sponsor formally signed acceptance document
+[ ] Team briefed on hypercare period (first 2 weeks)
+
+<span class="highlight2">HYPERCARE:</span>
+First 2 weeks post-launch = all hands on deck.
+PM and at least 1 developer on call response.
+Daily check-ins with warehouse leads.
+Rapid bug fix cycle (24-hour turnaround).
+      </div>
+
+      <h2>Week 17: Closing</h2>
+      <div class="code-block">
+<span class="highlight">PROJECT CLOSE ACTIVITIES:</span>
+[ ] Lessons learned session (what went well / wrong)
+[ ] Final budget reconciliation report to CTO
+[ ] All documentation archived
+[ ] System documentation handed to IT
+[ ] Team performance reviews / recognition
+[ ] Contract formally closed
+[ ] 30-day support period start date confirmed
+
+<span class="highlight2">BUILDTRACK OUTCOME:</span>
+Delivered in 17 weeks (1 week over due to barcode scope)
+Final budget: $187,000 ($7K over, within contingency)
+Stock error reduction: 84% in first 2 months ✅
+TechMart CTO quote: "Best system rollout we've had."
+      </div>
+
+      <div class="quiz-block">
+        <div class="quiz-title day2">❓ Module 8 Quiz</div>
+        <div id="quiz-d2m8"></div>
+      </div>
+
+      <div class="tracker" id="tracker-d2m8">
+        <div class="tracker-title day2">Module 8 Progress</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m8',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Concept understood</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m8',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Example reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m8',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Exercise completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m8',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Quiz passed</span></div>
+        </div>
+        <div class="tracker-nav">
+          <button class="btn btn-green" onclick="markDoneAndNext()">Mark Complete & Continue →</button>
+        </div>
+      </div>
+      </div>
+    `
+  },
+  {
+    id: 'd2m9', day: 2, num: 9,
+    title: 'Final Simulation & Course Wrap',
+    tag: 'Day 2 · Final',
+    content: `
+      <div class="module-hero">
+        <div class="module-tag tag-day2">Day 2 · Module 9</div>
+        <div class="module-h1">Final Project<br>Simulation & Wrap</div>
+        <p class="module-intro day2">This is your final test. You're the PM. BuildTrack is in Week 10. A crisis hits. What do you do?</p>
+      </div>
+      <div class="day2-content">
+
+      <h2>🚨 The Simulation Scenario</h2>
+      <div class="callout callout-red">
+        <div class="callout-title">⚠️ CRISIS — Week 10, Monday Morning</div>
+        It's Week 10 of 16. You arrive to discover: (1) Your lead backend developer resigned over the weekend. (2) TechMart's IT Director emails saying the production server they promised is unavailable until Week 14. (3) Your QA engineer found a critical security vulnerability in the authentication system. You have a status call with the CTO in 3 hours.
+      </div>
+
+      <h2>Work Through It — PM Decision Framework</h2>
+      <div class="code-block">
+<span class="highlight">STEP 1: DON'T PANIC. ASSESS.</span>
+
+Issue 1: Backend dev resigned
+  Impact: ~8 weeks of backend work may be at risk
+  Mitigation options:
+    A) Contractor (2-week lead time, $15K)
+    B) Cross-trained 2nd dev can cover basics
+    C) Reduce scope to what 2nd dev can do
+  Immediate action: Call dev lead NOW to assess
+                    what's documented, what's not
+
+Issue 2: Production server unavailable until Week 14
+  Impact: Can't go live until Week 14 minimum
+  Mitigation options:
+    A) Cloud provider as fallback (AWS, ~$2K/month)
+    B) Delay go-live to Week 14-15
+    C) Push IT Director hard (escalate to CTO)
+  Immediate action: Reply confirming impact in writing
+
+Issue 3: Security vulnerability in auth
+  Impact: <span class="highlight3">CRITICAL — do not launch with this</span>
+  Action: Stop auth feature. Assign remaining dev
+          to fix. Security > schedule. Always.
+
+<span class="highlight2">STEP 2: PREPARE YOUR CTO BRIEFING</span>
+
+Structure:
+1. Here's the situation (facts only, no spin)
+2. Here's the impact on timeline/budget
+3. Here are your options (with my recommendation)
+4. I need your decision on X by end of day
+
+<span class="highlight3">Never go to a sponsor with just problems.</span>
+Always bring options and a recommendation.
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-title">🏋️ Your Turn — Write the CTO Briefing</div>
+        <p style="font-size:14px">Using the SBI framework and the decision options above, draft the 3-hour CTO call briefing. What do you say? What options do you present? What is your recommendation?</p>
+        <textarea placeholder="Write your CTO briefing here..." style="min-height:160px"></textarea>
+      </div>
+
+      <h2>✅ Complete PM Checklist</h2>
+      <div class="code-block">
+<span class="highlight">PHASE: INITIATION</span>
+[ ] Project Charter drafted and signed
+[ ] Stakeholder Register complete with RACI
+[ ] Initial risk assessment done
+[ ] Communication plan established
+
+<span class="highlight">PHASE: PLANNING</span>
+[ ] Requirements gathered (FR + NFR, MoSCoW'd)
+[ ] Scope statement signed by sponsor
+[ ] WBS complete (100% rule checked)
+[ ] Schedule built with critical path identified
+[ ] Budget allocated by work package
+[ ] Risk Register complete with responses
+[ ] Team hired/assigned with clear roles
+
+<span class="highlight">PHASE: EXECUTION</span>
+[ ] Sprint backlog maintained and current
+[ ] Daily standups running (15 min, every day)
+[ ] Blockers resolved within 24 hours
+[ ] Weekly status reports sent (RAG status)
+[ ] Change requests documented and approved
+[ ] Quality gates defined (Definition of Done)
+
+<span class="highlight">PHASE: MONITORING</span>
+[ ] Schedule variance tracked weekly
+[ ] Budget/CPI tracked weekly
+[ ] Risk register reviewed bi-weekly
+[ ] Stakeholder satisfaction monitored
+
+<span class="highlight">PHASE: CLOSING</span>
+[ ] UAT signed off by client
+[ ] Go-live checklist completed
+[ ] Lessons learned documented
+[ ] All contracts formally closed
+[ ] Team recognized
+      </div>
+
+      <h2>Common Beginner Mistakes</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr>
+        <tr><td>Skipping the planning phase</td><td>Rework, missed requirements, chaos</td><td>Never start building without a signed scope</td></tr>
+        <tr><td>Being a "yes" PM</td><td>Scope creep destroys timeline</td><td>Change Request process for everything</td></tr>
+        <tr><td>Delivering bad news late</td><td>Surprise crises, lost trust</td><td>Red = communicate immediately</td></tr>
+        <tr><td>Micromanaging the team</td><td>Low morale, people leave</td><td>Define outcomes, not methods</td></tr>
+        <tr><td>Skipping retrospectives</td><td>Same mistakes every sprint</td><td>Retros are mandatory, not optional</td></tr>
+        <tr><td>No buffer in schedule</td><td>First hiccup blows the timeline</td><td>20-30% buffer always</td></tr>
+        <tr><td>Ignoring non-functional requirements</td><td>System "works" but fails in production</td><td>NFRs in requirements doc from Day 1</td></tr>
+      </table></div>
+
+      <h2>Interview-Level Knowledge</h2>
+      <div class="code-block">
+<span class="highlight">TOP PM INTERVIEW QUESTIONS + FRAMEWORKS:</span>
+
+Q: "Tell me about a time a project was at risk."
+A: Use STAR (Situation → Task → Action → Result)
+   Emphasize your proactive identification + process
+
+Q: "How do you handle scope creep?"
+A: Change Request process, MoSCoW, Iron Triangle
+
+Q: "Agile or Waterfall — which do you prefer?"
+A: "It depends on..." (show you understand both)
+
+Q: "How do you handle a difficult stakeholder?"
+A: Stakeholder Power/Interest grid + archetype approach
+
+Q: "How do you estimate a project?"
+A: WBS → Story points/PERT → Velocity → Buffer
+
+Q: "How do you know a project is in trouble?"
+A: EVM (SV, CV, SPI, CPI) + leading indicators
+
+<span class="highlight2">KEY METRICS TO KNOW:</span>
+• Schedule Variance (SV) = EV - PV
+• Cost Variance (CV) = EV - AC
+• SPI = EV/PV (< 1 = behind)
+• CPI = EV/AC (< 1 = over budget)
+• Velocity = story points per sprint
+      </div>
+
+      <h2>🎓 Your PM Toolkit Summary</h2>
+      <div class="code-block">
+<span class="highlight2">FRAMEWORKS:</span>
+Iron Triangle, Project Lifecycle, MoSCoW,
+Power/Interest Grid, RACI, Risk Matrix,
+Scrum, WBS, EVM, PERT, SBI
+
+<span class="highlight2">DOCUMENTS:</span>
+Project Charter, Scope Statement, RTM,
+Risk Register, Communication Plan,
+Status Reports, Change Request Log,
+Definition of Done, Lessons Learned
+
+<span class="highlight2">TOOLS:</span>
+Jira (Agile execution), Notion (documentation),
+MS Project/Smartsheet (Waterfall scheduling),
+Confluence (team wiki), Slack/Teams (communication)
+
+<span class="highlight2">MINDSET:</span>
+Clarity before speed.
+People over process.
+Communicate obsessively.
+Bring solutions, not just problems.
+The PM's job is to make the team successful.
+      </div>
+
+      <div class="tracker" id="tracker-d2m9">
+        <div class="tracker-title day2">🎉 Course Complete!</div>
+        <div class="tracker-items">
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m9',0)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Simulation completed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m9',1)"><div class="tracker-checkbox">✓</div><span class="tracker-text">PM Checklist reviewed</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m9',2)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Common mistakes noted</span></div>
+          <div class="tracker-item" onclick="toggleCheck(this,'d2m9',3)"><div class="tracker-checkbox">✓</div><span class="tracker-text">Interview prep done</span></div>
+        </div>
+        <div class="tracker-nav" style="justify-content:center">
+          <div style="text-align:center;padding:16px 0">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--day2);letter-spacing:2px">YOU ARE NOW A PROJECT MANAGER</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Go build something great. The world needs more people who can ship.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    `
+  }
+];
+
+// =============================================
+// QUIZ DATA
+// =============================================
+const quizData = {
+  'd1m1': [
+    { q: "A company runs daily customer support operations. Is this a project?", opts: ["Yes, it qualifies as a project", "No, it's operations — ongoing and routine", "Only if it has a deadline", "Yes if it has a budget"], ans: 1 },
+    { q: "Which is NOT a characteristic of a project?", opts: ["Temporary (has start/end)", "Unique deliverable", "Repetitive and routine", "Constrained by resources"], ans: 2 },
+    { q: "According to the CHAOS Report, what % of projects succeed fully?", opts: ["53%", "31%", "16%", "8%"], ans: 2 }
+  ],
+  'd1m2': [
+    { q: "A developer is blocked waiting for database credentials. What should you do?", opts: ["Tell her to wait patiently", "Escalate and chase the credentials yourself", "Re-assign her to another task", "Document it for next sprint"], ans: 1 },
+    { q: "Research shows what % of project failures are due to soft skill issues?", opts: ["40%", "60%", "85%", "95%"], ans: 2 },
+    { q: "The 'PM as Shield' concept means:", opts: ["PM takes blame for everything", "PM protects the team from unnecessary interruptions", "PM shields the budget from changes", "PM hides problems from stakeholders"], ans: 1 }
+  ],
+  'd1m3': [
+    { q: "Which phase produces the Project Charter?", opts: ["Planning", "Initiating", "Executing", "Closing"], ans: 1 },
+    { q: "Why does Monitoring run parallel to Executing?", opts: ["To reduce costs", "To catch problems while happening, not after", "To keep stakeholders busy", "To satisfy contract requirements"], ans: 1 },
+    { q: "What is the key output of the Closing phase?", opts: ["A new project", "The first code deployment", "Lessons learned, accepted deliverables, closed contracts", "The project charter"], ans: 2 }
+  ],
+  'd1m4': [
+    { q: "What does a Functional Requirement describe?", opts: ["How fast the system must run", "What the system must DO", "Who can use the system", "Where the system is deployed"], ans: 1 },
+    { q: "A client says 'the system should be fast.' Why is this not a good NFR?", opts: ["Fast is a functional requirement", "It's not measurable — needs a specific metric", "It should be 'very fast' instead", "Speed doesn't matter in software"], ans: 1 },
+    { q: "What does 'W' in MoSCoW stand for?", opts: ["Will Have later", "Won't Have (this phase)", "Would be nice to Have", "Work in progress"], ans: 1 }
+  ],
+  'd1m5': [
+    { q: "In the Power/Interest grid, how do you treat a High Power, Low Interest stakeholder?", opts: ["Manage closely", "Monitor only", "Keep satisfied", "Keep informed"], ans: 2 },
+    { q: "In a RACI matrix, why can there only be ONE 'A' per decision?", opts: ["It saves time in meetings", "Two accountable = nobody truly accountable", "Jira only allows one assignee", "It's a legal requirement"], ans: 1 },
+    { q: "Which stakeholder archetype disappears during key moments then complains at the end?", opts: ["The Champion", "The Skeptic", "The Ghost", "The Political Animal"], ans: 2 }
+  ],
+  'd1m6': [
+    { q: "What is scope creep?", opts: ["A bug in the codebase", "Gradual uncontrolled expansion of project scope", "When the project finishes early", "A type of security vulnerability"], ans: 1 },
+    { q: "What are the steps after receiving a scope change request?", opts: ["Reject it immediately", "Accept it — keep the client happy", "Document, analyze impact, present for approval", "Add it to the next sprint"], ans: 2 },
+    { q: "Who must sign the Scope Statement?", opts: ["Only the PM", "Only the developers", "Sponsor and PM (at minimum)", "Only the client"], ans: 2 }
+  ],
+  'd1m7': [
+    { q: "What is the 100% Rule in WBS?", opts: ["100% of team must approve it", "WBS must contain 100% of project work — no more, no less", "100% of tasks must be assigned", "All phases must be 100% complete"], ans: 1 },
+    { q: "What is the ideal size for a WBS work package?", opts: ["1-4 hours", "8-80 hours", "1-2 weeks", "1 sprint"], ans: 1 },
+    { q: "The WBS is the DNA of the project plan because:", opts: ["It's written by the developer", "Tasks, schedule, and budget all flow from it", "It contains all the risk information", "It replaces the project charter"], ans: 1 }
+  ],
+  'd1m8': [
+    { q: "What is the difference between a Risk and an Issue?", opts: ["No difference — they're the same", "Risk might happen; Issue has already happened", "Issues are bigger than risks", "Risks are more urgent than issues"], ans: 1 },
+    { q: "Calculate the risk score: Probability=3, Impact=2", opts: ["5", "6", "9", "1"], ans: 1 },
+    { q: "Which response strategy eliminates the risk entirely by changing the plan?", opts: ["Mitigate", "Transfer", "Accept", "Avoid"], ans: 3 }
+  ],
+  'd1m9': [
+    { q: "When would you choose Waterfall for a software project?", opts: ["Requirements are unclear and changing", "You want fast feedback loops", "Requirements are stable and well-defined upfront", "Team is distributed globally"], ans: 2 },
+    { q: "What are the 3 Scrum roles?", opts: ["PM, Developer, Tester", "Product Owner, Scrum Master, Dev Team", "Sponsor, PM, Team", "Client, Manager, Coder"], ans: 1 },
+    { q: "What is the main criticism of Waterfall for software?", opts: ["It's too expensive", "Requirements rarely stay frozen — problems discovered too late", "It doesn't use sprints", "It requires too many meetings"], ans: 1 }
+  ],
+  'd2m1': [
+    { q: "What is the correct user story format?", opts: ["I want [feature] by [date]", "As a [role], I want [action] so that [benefit]", "Given [state], when [action], then [result]", "The system shall [action] [object]"], ans: 1 },
+    { q: "What happens in a Sprint Retrospective?", opts: ["Show working software to stakeholders", "Team improves how they work together", "Plan next sprint's stories", "Review budget with the sponsor"], ans: 1 },
+    { q: "Team velocity is 18 story points/sprint. 72 points remain. How many sprints left?", opts: ["3 sprints", "4 sprints", "5 sprints", "6 sprints"], ans: 1 }
+  ],
+  'd2m2': [
+    { q: "What sequence does Planning Poker use for story points?", opts: ["1, 5, 10, 20, 50", "1, 2, 3, 5, 8, 13, 21 (Fibonacci)", "1, 2, 4, 8, 16, 32", "XS, S, M, L, XL"], ans: 1 },
+    { q: "Using PERT: O=20, M=30, P=58. What's the estimate?", opts: ["27 hours", "31.3 hours", "36 hours", "29 hours"], ans: 1 },
+    { q: "What percentage buffer should you typically add to estimates?", opts: ["5%", "10%", "20-30%", "50%"], ans: 2 }
+  ],
+  'd2m3': [
+    { q: "What is the Critical Path?", opts: ["The most expensive sequence of tasks", "The longest sequence of dependent tasks", "The fastest route to completion", "The list of highest priority features"], ans: 1 },
+    { q: "A task on the critical path is delayed by 3 days. The project is delayed by:", opts: ["0 days (use the buffer)", "3 days minimum", "1 day", "Depends on the budget"], ans: 1 },
+    { q: "What does 'float' (slack) mean for a task?", opts: ["The task has no dependencies", "The task can be delayed without affecting the project end date", "The task is overbudget", "The task is on the critical path"], ans: 1 }
+  ],
+  'd2m4': [
+    { q: "EV = $60K, AC = $75K. What is the Cost Variance?", opts: ["+$15K (under budget)", "-$15K (over budget)", "$135K", "0"], ans: 1 },
+    { q: "CPI = 0.8 means:", opts: ["For every $1 spent, $0.80 of value is produced", "The project is 80% complete", "The project is 20% over time", "Budget is 80% consumed"], ans: 0 },
+    { q: "Why should you NOT track budget only monthly?", opts: ["Monthly is fine for all projects", "By the time you see a problem, it may be too late to fix it", "Monthly violates Agile principles", "It takes too long"], ans: 1 }
+  ],
+  'd2m5': [
+    { q: "What does the SBI framework stand for?", opts: ["Scope, Budget, Impact", "Situation, Behavior, Impact", "Status, Blockers, Issues", "Sprint, Backlog, Increment"], ans: 1 },
+    { q: "When delivering bad news to a sponsor, you should:", opts: ["Wait until you have a perfect solution", "Bring the problem with options and a recommendation", "Have a team member deliver it instead", "Minimize the problem to avoid alarm"], ans: 1 },
+    { q: "What must every meeting have to justify holding it?", opts: ["A minimum of 5 attendees", "An agenda sent 24 hours before", "A PowerPoint presentation", "A budget code"], ans: 1 }
+  ],
+  'd2m6': [
+    { q: "What is the Definition of Done?", opts: ["The project charter", "Agreed criteria that must ALL be met for a story to be complete", "The final deliverable list", "The project end date"], ans: 1 },
+    { q: "Why document 'why' not just 'what'?", opts: ["It makes documents longer", "Future team members understand the reasoning behind decisions", "Clients prefer this format", "It satisfies legal requirements"], ans: 1 },
+    { q: "Which is NOT in the PM documentation stack?", opts: ["Risk Register", "Lessons Learned", "Marketing Plan", "Communication Plan"], ans: 2 }
+  ],
+  'd2m7': [
+    { q: "Which tool is best for a 3-person startup doing simple Kanban?", opts: ["Jira", "MS Project", "Trello", "Confluence"], ans: 2 },
+    { q: "In Jira, what is an Epic?", opts: ["A very long sprint", "A large feature area containing multiple stories", "A critical bug", "A project milestone"], ans: 1 },
+    { q: "What does a Burndown chart show?", opts: ["Team member performance", "Budget spend over time", "Work remaining vs time in a sprint", "Velocity across sprints"], ans: 2 }
+  ],
+  'd2m8': [
+    { q: "In Week 10 with a key developer resignation, your FIRST action should be:", opts: ["Tell the sponsor immediately", "Assess what's documented and coverage options with dev lead", "Hire a contractor immediately", "Delay the project announcement"], ans: 1 },
+    { q: "What is UAT sign-off?", opts: ["QA team approval", "PM's final review", "Client's formal acceptance of the system", "Legal compliance sign-off"], ans: 2 },
+    { q: "What is the Hypercare period?", opts: ["The planning phase", "First weeks post-launch with all-hands support", "The final sprint before launch", "The period between UAT and deployment"], ans: 1 }
+  ]
+};
+
+// =============================================
+// STATE
+// =============================================
+let currentModuleId = 'd1m1';
+let currentDay = 1;
+let completedModules = {};
+let trackerChecks = {};
+
+// =============================================
+// INIT
+// =============================================
+function init() {
+  renderSidebar();
+  goToModule('d1m1');
+  updateProgress();
+}
+
+function renderSidebar() {
+  const list = document.getElementById('module-list');
+  list.innerHTML = '';
+
+  const days = [1, 2];
+  days.forEach(day => {
+    const dayMods = modules.filter(m => m.day === day);
+    if (currentDay !== day) return;
+
+    dayMods.forEach(mod => {
+      const done = completedModules[mod.id];
+      const isActive = mod.id === currentModuleId;
+      const div = document.createElement('div');
+      div.className = `module-item ${isActive ? 'active active-day' + day : ''}`;
+      div.onclick = () => goToModule(mod.id);
+      div.innerHTML = `
+        <span class="module-num">D${day}·M${mod.num}</span>
+        <span class="module-title">${mod.title}</span>
+        <div class="module-check ${done ? 'done-day' + day : ''}" onclick="event.stopPropagation();toggleModuleDone('${mod.id}')">✓</div>
+      `;
+      list.appendChild(div);
+    });
+  });
+}
+
+function filterDay(day) {
+  currentDay = day;
+  document.getElementById('tab-d1').className = 'day-tab' + (day === 1 ? ' active-day1' : '');
+  document.getElementById('tab-d2').className = 'day-tab' + (day === 2 ? ' active-day2' : '');
+  const firstMod = modules.find(m => m.day === day);
+  if (firstMod) goToModule(firstMod.id);
+  renderSidebar();
+}
+
+function goToModule(id) {
+  currentModuleId = id;
+  const mod = modules.find(m => m.id === id);
+  if (!mod) return;
+
+  currentDay = mod.day;
+  document.getElementById('bc-day').textContent = `Day ${mod.day}`;
+  document.getElementById('bc-module').textContent = `Module ${mod.num}: ${mod.title}`;
+
+  const area = document.getElementById('content-area');
+  area.innerHTML = mod.content;
+  area.scrollTop = 0;
+  window.scrollTo(0, 0);
+
+  // Render quiz
+  if (quizData[id]) {
+    renderQuiz(id);
+  }
+
+  // Restore checker states
+  restoreChecks(id);
+
+  renderSidebar();
+  closeSidebar();
+}
+
+function renderQuiz(modId) {
+  const container = document.getElementById(`quiz-${modId}`);
+  if (!container) return;
+
+  const questions = quizData[modId];
+  const isDay2 = modId.startsWith('d2');
+
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `<div class="quiz-question">Q${qi + 1}. ${q.q}</div><div class="quiz-options" id="opts-${modId}-${qi}"></div>`;
+    container.appendChild(div);
+
+    const optsDiv = div.querySelector(`#opts-${modId}-${qi}`);
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const allBtns = optsDiv.querySelectorAll('.quiz-option');
+        allBtns.forEach(b => { b.className = 'quiz-option'; b.disabled = true; });
+        btn.classList.add(oi === q.ans ? 'correct' : 'wrong');
+        if (oi !== q.ans) {
+          allBtns[q.ans].classList.add('correct');
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+  });
+}
+
+function toggleCheck(el, modId, idx) {
+  if (!trackerChecks[modId]) trackerChecks[modId] = [false, false, false, false];
+  trackerChecks[modId][idx] = !trackerChecks[modId][idx];
+  const cb = el.querySelector('.tracker-checkbox');
+  const txt = el.querySelector('.tracker-text');
+  const isDay2 = modId.startsWith('d2');
+  if (trackerChecks[modId][idx]) {
+    cb.className = `tracker-checkbox checked-day${isDay2 ? 2 : 1}`;
+    txt.classList.add('done');
+  } else {
+    cb.className = 'tracker-checkbox';
+    txt.classList.remove('done');
+  }
+
+  const allDone = trackerChecks[modId].every(v => v);
+  if (allDone) {
+    completedModules[modId] = true;
+    updateProgress();
+    renderSidebar();
+  }
+}
+
+function restoreChecks(modId) {
+  if (!trackerChecks[modId]) return;
+  const tracker = document.getElementById(`tracker-${modId}`);
+  if (!tracker) return;
+  const items = tracker.querySelectorAll('.tracker-item');
+  const isDay2 = modId.startsWith('d2');
+  items.forEach((item, idx) => {
+    if (trackerChecks[modId][idx]) {
+      item.querySelector('.tracker-checkbox').className = `tracker-checkbox checked-day${isDay2 ? 2 : 1}`;
+      item.querySelector('.tracker-text').classList.add('done');
+    }
+  });
+}
+
+function markDone() {
+  const mod = modules.find(m => m.id === currentModuleId);
+  if (!mod) return;
+  completedModules[currentModuleId] = true;
+  if (!trackerChecks[currentModuleId]) trackerChecks[currentModuleId] = [true, true, true, true];
+  else trackerChecks[currentModuleId] = [true, true, true, true];
+  restoreChecks(currentModuleId);
+  updateProgress();
+  renderSidebar();
+}
+
+function markDoneAndNext() {
+  markDone();
+  nextModule();
+}
+
+function nextModule() {
+  const idx = modules.findIndex(m => m.id === currentModuleId);
+  if (idx < modules.length - 1) {
+    const next = modules[idx + 1];
+    currentDay = next.day;
+    document.getElementById('tab-d1').className = 'day-tab' + (next.day === 1 ? ' active-day1' : '');
+    document.getElementById('tab-d2').className = 'day-tab' + (next.day === 2 ? ' active-day2' : '');
+    goToModule(next.id);
+  }
+}
+
+function prevModule() {
+  const idx = modules.findIndex(m => m.id === currentModuleId);
+  if (idx > 0) {
+    const prev = modules[idx - 1];
+    currentDay = prev.day;
+    document.getElementById('tab-d1').className = 'day-tab' + (prev.day === 1 ? ' active-day1' : '');
+    document.getElementById('tab-d2').className = 'day-tab' + (prev.day === 2 ? ' active-day2' : '');
+    goToModule(prev.id);
+  }
+}
+
+function toggleModuleDone(id) {
+  completedModules[id] = !completedModules[id];
+  updateProgress();
+  renderSidebar();
+}
+
+function updateProgress() {
+  const d1mods = modules.filter(m => m.day === 1);
+  const d2mods = modules.filter(m => m.day === 2);
+  const d1done = d1mods.filter(m => completedModules[m.id]).length;
+  const d2done = d2mods.filter(m => completedModules[m.id]).length;
+  const d1pct = Math.round((d1done / d1mods.length) * 100);
+  const d2pct = Math.round((d2done / d2mods.length) * 100);
+
+  document.getElementById('d1pct').textContent = d1pct + '%';
+  document.getElementById('d2pct').textContent = d2pct + '%';
+  document.getElementById('d1bar').style.width = d1pct + '%';
+  document.getElementById('d2bar').style.width = d2pct + '%';
+}
+
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+}
+
+init();
+</script>
+</body>
+</html>
